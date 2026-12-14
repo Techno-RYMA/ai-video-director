@@ -1,0 +1,37 @@
+{
+  "title": "The Last Signal",
+  "format": "short",
+  "workflow": "hybrid",
+  "model": "Seedance 2.5",
+  "style": "16:9, 24 fps, night realism. Wet amber light against blue fog. Natural sound, no score or titles.",
+  "continuity": "One conductor, dark cap, wet red coat, brass lantern in her right hand. She stays screen right. Station door behind her, tracks to the left.",
+  "scenes": [
+    {
+      "id":"E01S01", "seconds":12,
+      "start":"A distant light hangs in blue fog.",
+      "action":"00–04 wide along tracks. 04–07 insert on the lantern. 07–12 profile. Her eyes shift at the second knock.",
+      "sound":"Rain, fading rail hum, two knocks behind her. No speech.",
+      "end":"She is still in profile, eyes turned toward the sound.",
+      "refs":["platform.jpg | face, red coat, lantern and station"],
+      "status":"draft"
+    },
+    {
+      "id":"E01S02", "seconds":8,
+      "start":"She is still in profile, eyes turned toward the sound.",
+      "action":"00–04 stay on the platform side of the axis. She turns slowly toward the locked door. 04–08 cut to a damp paper ticket sliding under it. Keep the sender unseen.",
+      "sound":"Wet shoes on tile, paper on stone. No speech.",
+      "end":"One ticket rests on the platform, blank side up.",
+      "refs":["platform.jpg | conductor and station", "ticket.jpg | create a blank wet card on dark tile"],
+      "status":"draft"
+    },
+    {
+      "id":"E01S03", "seconds":10,
+      "start":"One ticket rests on the platform, blank side up.",
+      "action":"00–05 low insert. She crouches, lowers her lantern without releasing it and stops before touching the ticket. 05–10 the train light goes out. Hold on the reflection of her lantern.",
+      "sound":"Third knock from the tracks. Cut to silence.",
+      "end":"The ticket remains untouched. Only amber light on the wet floor.",
+      "refs":["platform.jpg | location and lantern", "ticket.jpg | same card as E01S02"],
+      "status":"draft"
+    }
+  ]
+}

@@ -1,8 +1,48 @@
-# Video Generate Pro
+# Video Generate Pro 🎬
 
-**Direct the cut before you spend a generation.** · [Türkçe](README.tr.md) · [Watch the guide](docs/demo.mp4) · [Director notes](DIRECTOR.md) · [MIT](LICENSE)
+### AI Long Video Maker & Film Director
 
-![A railway conductor waits under amber lights on a rain-soaked platform](demo/platform.jpg)
+**Tell your story. Direct an entire movie, one scene at a time.**
+
+[![Version](https://img.shields.io/badge/version-1.0-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
+
+[**Download the toolkit**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [Türkçe](README.tr.md) · [Start here](START.md) · [Watch the guide](docs/demo.mp4)
+
+![The Last Signal — a conductor, a lantern and a light in the rain](demo/platform.jpg)
+
+## What are we shooting?
+
+From a single 12-second insert to a complete feature plan, keep one record of the story, the visual references and the last approved frame. Bring your own images, ask your assistant to design new ones, or combine both.
+
+| Single Scene | Short Film | Full Movie |
+| --- | --- | --- |
+| One action and a precise ending | Connect the opening to a payoff | Plan every sequence and export prompts in order |
+| **Series** | **Continue** | **Repair** |
+| Carry decisions across episodes | Resume from an approved clip | Fix one broken cue at a time |
+
+**Download → extract → open index.html → Try it.** Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
+
+```mermaid
+flowchart TD
+ A[Story and existing media] --> B[Director brief and scene list]
+ B --> C{Workflow}
+ C -->|Full| D[All pending prompts]
+ C -->|Hybrid| E[Complete plan and next prompt]
+ C -->|Step| F[One scene]
+ D --> G[Reference pack and framing guide]
+ E --> G
+ F --> G
+ G --> H[Generate in your video service]
+ H --> I{Review the take}
+ I -->|Repair| F
+ I -->|Approve| J[Save the actual exit frame]
+ J -->|Continue| E
+ J -->|Finished| K[Final edit]
+```
+
+[Run the three-scene example](START.md) · [See the film manifest](examples/film.json) · [Explore camera blocking](DIRECTOR.md)
+
+**Scope.** Your assistant turns prose into a film plan. The local tools compile the plan and render rehearsal guides. You generate the final shots in your chosen video service and assemble them in an editor. Seedance 2.5 is the primary workflow. Other model choices tailor the brief without connecting to their APIs.
 
 > A train should arrive. Instead, someone knocks from inside the locked station.
 

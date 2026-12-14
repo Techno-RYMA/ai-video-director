@@ -1,8 +1,30 @@
-# Video Generate Pro
+# Video Generate Pro 🎬
 
-**Üretim hakkını kullanmadan önce kurguyu gör.** · [English](README.md) · [12 saniyelik demo](docs/demo.mp4) · [MIT](LICENSE)
+### Yapay zekâ ile tek sahneden uzun metrajlı filme
 
-![Son Sinyal, yağmurlu peronda fenerli görevli](demo/platform.jpg)
+**Hikâyeni anlat. Filmini sahne sahne yönet.**
+
+[**Projeyi indir**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [English](README.md) · [Başlangıç rehberi](START.md#türkçe) · [Demoyu izle](docs/demo.mp4) · [MIT](LICENSE)
+
+![Son Sinyal — yağmurlu peronda bir görevli ve bir fener](demo/platform.jpg)
+
+## Bugün ne çekiyoruz?
+
+| Tek sahne | Kısa film | Uzun film |
+| --- | --- | --- |
+| Tek hareket ve güçlü bir bitiş | İlk plandan finale bağlanan sahneler | Baştan sona plan ve sıralı promptlar |
+| **Dizi** | **Devam** | **Onarım** |
+| Bölümler arasında tutarlılık | Onaylı klipten devam | Sorunlu anı tek tek düzelt |
+
+Arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
+
+1. **Full** ile tüm bekleyen sahnelerin promptlarını hazırla.
+2. **Hybrid** ile filmi baştan sona planla, gerçek çıktıyı kontrol ederek ilerle.
+3. **Step** ile tek sahneye odaklan, onayladığında devam et.
+
+Asistan hikâyeni yapılandırır. Yerel araçlar zaman çizelgesini, çekim notlarını, promptları ve kadraj rehberini hazırlar. Son videoları seçtiğin hizmette üretip kurguda birleştirirsin. Seedance 2.5 önceliklidir. Diğer model seçimleri asistanı yönlendirir, doğrudan servise bağlanmaz.
+
+[Üç sahneli örnek ve kullanım](START.md#türkçe) · [Örnek film planı](examples/film.json) · [Çekim yöntemi](DIRECTOR.md)
 
 > Tren gelmeliydi. Oysa iki tıkırtı kilitli istasyonun içinden geldi.
 
