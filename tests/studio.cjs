@@ -28,6 +28,20 @@ const open=text=>nodes['#file'].onchange({target:{files:[{text:async()=>text}]}}
   await open('bad');
   assert.equal(nodes['#story'].value,story);
   const raw=fs.readFileSync(__dirname+'/../examples/film.json','utf8');
+  for(const mutate of [
+    p=>delete p.scenes[0].action, p=>p.scenes[0].action='  ',
+    p=>p.scenes[0].status='approved', p=>p.scenes[0].status='repair',
+    p=>p.scenes[1].id=p.scenes[0].id, p=>p.scenes[0].state_in={key:1},
+    p=>p.scenes[0].refs=[null], p=>p.format='single', p=>delete p.style,
+    p=>p.scenes[0].transition='oops', p=>p.scenes[0].seconds=0
+  ]){
+    const bad=JSON.parse(raw);
+    mutate(bad);
+    await open(JSON.stringify(bad));
+    assert.equal(nodes['#story'].value,story);
+    assert.match(nodes['#notice'].textContent,/geçersiz alan/);
+    if(!bad.scenes[0].action?.trim())assert.match(nodes['#notice'].textContent,/E01S01 · action/);
+  }
   await open(raw);
   assert.equal(nodes['#format'].value,'continue');
   assert.ok(ctx.brief().includes(JSON.stringify(JSON.parse(raw))));

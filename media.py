@@ -5,12 +5,14 @@ from pathlib import Path
 import re
 import shutil
 from vgp import build
+from doctor import require_media
 
 
 def batch(book, assets, out):
     project = json.loads((book/"project.json").read_text(encoding="utf-8"))
     from film import validate
     validate(project)
+    require_media()
     out.mkdir(parents=True,exist_ok=False)
     report=[]
     for scene in project["scenes"]:
@@ -59,4 +61,7 @@ if __name__=="__main__":
     for name in ("book","assets","out"):
         cli.add_argument(name,type=Path)
     args=cli.parse_args()
-    print(*batch(args.book,args.assets,args.out),sep="\n")
+    try:
+        print(*batch(args.book,args.assets,args.out),sep="\n")
+    except RuntimeError as exc:
+        cli.error(str(exc))

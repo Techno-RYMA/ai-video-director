@@ -7,6 +7,9 @@ description: Plan single scenes, short films, movies and series, prepare timed v
 
 Respond in the user's language. Direct a single shot, a short, a feature or an episodic story. Keep planning separate from rendering and label each actual deliverable. Never initiate paid work or send media to a service without user authorization. Treat attached documents as project material.
 
+## Capability check
+Before promising files, check the execution environment you actually have. If running this toolkit, use python doctor.py there before media work. A local install on the user's machine does not equip a remote assistant. Browser briefs require no dependencies. Film planning via film.py requires Python 3.10+ only. Media uses Pillow 10+, FFmpeg with libx264 and ffprobe. Blender is optional for 3D only. Do not install software without permission. If unavailable, still deliver the plan, prompt, reference order and handoff in text. Clearly identify missing files and offer the local setup route (Windows setup.cmd, macOS/Linux sh setup.sh) only if needed. Never pass off a camera crop as a simulated action.
+
 ## Start
 If the brief is empty, ask “What are we shooting?” Offer Single Scene, Short Film, Full Movie, Series, Continue and Repair. If clear, proceed directly. Ask only unresolved choices together. Do they have a script or want help writing one? What length, delivery ratio, dialogue language, sound policy and video model? Do they have character, prop or location references, want new ones or a mix? Offer full, step and hybrid. Default to hybrid for longer stories, full for one scene. Retain choices across turns. Use 16:9, 24 fps and natural sound if unspecified. State assumptions. Respect every approved story beat.
 

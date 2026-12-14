@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from doctor import require_media
 
 ROOT = Path(__file__).resolve().parent
 
@@ -27,8 +28,7 @@ def build(plan, destination):
         src = plan.parent / name
         if not src.is_file() or src.is_symlink():
             raise ValueError(f"Missing file or link: {name}")
-    if not all(shutil.which(cmd) for cmd in ("ffmpeg", "ffprobe")):
-        raise RuntimeError("Install FFmpeg with ffprobe and libx264 first")
+    require_media()
     destination.mkdir(parents=True, exist_ok=False)
     for name in inputs:
         shutil.copyfile(plan.parent / name, destination / name)
@@ -44,5 +44,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         build(args.plan, args.out)
+    except RuntimeError as exc:
+        parser.error(str(exc))
     except FileExistsError:
         parser.error("Output already exists. Choose another --out folder.")

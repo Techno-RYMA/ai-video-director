@@ -2,6 +2,25 @@
 
 [English](#english) · [Türkçe](#türkçe) · [Example project](examples/film.json)
 
+## Setup · Kurulum
+
+**Sadece yapay zekâ ile çalışacaksan:** ZIP’i çıkar, index.html aç. Python, Blender veya API anahtarı gerekmez. VGP-Brief.txt talimat içerir, programları yüklemez. Asistanın dosya çalıştırma imkânı varsa kendi ortamını kontrol etsin. Metinle sınırlıysa plan ve prompt alabilirsin, gerçek MP4 veya ZIP için uygun ortam gerekir.
+
+**Kendi bilgisayarında:** Önce ZIP'i tamamen çıkar. Windows’ta setup.cmd dosyasını çift tıkla. Y onaylar, N reddeder. Python 3.10+ yoksa WinGet mevcut olduğunda Python 3.12 kurulumunu önerir. Sistem paketleri sonrası pencereyi kapatıp setup.cmd dosyasını yeniden aç. Sanal ortam ve Pillow için ayrıca izin ister. FFmpeg testi başarısızsa WinGet üzerinden Gyan.FFmpeg önerir. WinGet yoksa veya paket bulunamıyorsa aşağıdaki bağlantıları kullan. macOS/Linux’ta proje dizininde sh setup.sh çalıştır; Python ve FFmpeg sistem kurulumu manueldir. Debian/Ubuntu'da gerekirse python3-venv paketini kur. Blender yalnızca isteğe bağlı 3D örneği içindir.
+
+**Brief only:** Extract the ZIP and open index.html. No local Python or API key needed. An assistant with execution tools can check its own environment. Text-only assistants cannot render MP4 files or build actual ZIP archives.
+
+**Local render:** Extract the ZIP. Windows: run setup.cmd. It asks before creating .venv or installing Pillow. For missing system tools it can offer Python 3.12 and Gyan.FFmpeg through WinGet. Inspect package details before approving. Reopen setup.cmd after each system install. Without WinGet, use the manual links below. macOS/Linux: run sh setup.sh; install Python and FFmpeg separately. Debian/Ubuntu may need python3-venv. Installation may need internet and system permissions; no administrator account is required just to open the form.
+
+| Goal / Amaç | Windows | macOS / Linux |
+|---|---|---|
+| Check only / Sadece kontrol | `.venv\\Scripts\\python.exe doctor.py` | `.venv/bin/python doctor.py` |
+| Demo | `.venv\\Scripts\\python.exe vgp.py` | `.venv/bin/python vgp.py` |
+
+[Python 3.10+](https://www.python.org/downloads/) · [FFmpeg with ffprobe and libx264](https://ffmpeg.org/download.html) · [Blender (optional 3D)](https://www.blender.org/download/)
+
+For the examples below, use the same Python interpreter as above instead of plain python. The read-only doctor checks the current environment, not a remote assistant. It verifies a one-frame H.264 encode. Blender detection only checks PATH. If 3D is needed, launch the script in Blender, not ordinary Python.
+
 ## English
 
 Download the repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give VGP-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
