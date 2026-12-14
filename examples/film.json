@@ -8,6 +8,7 @@
   "scenes": [
     {
       "id":"E01S01", "seconds":12,
+      "state_out":{"lantern.hand":"right","coat":"red"},
       "start":"A distant light hangs in blue fog.",
       "action":"00–04 wide along tracks. 04–07 insert on the lantern. 07–12 profile. Her eyes shift at the second knock.",
       "sound":"Rain, fading rail hum, two knocks behind her. No speech.",
@@ -17,6 +18,7 @@
     },
     {
       "id":"E01S02", "seconds":8,
+      "state_in":{"lantern.hand":"right","coat":"red"},
       "start":"She is still in profile, eyes turned toward the sound.",
       "action":"00–04 stay on the platform side of the axis. She turns slowly toward the locked door. 04–08 cut to a damp paper ticket sliding under it. Keep the sender unseen.",
       "sound":"Wet shoes on tile, paper on stone. No speech.",

@@ -1,4 +1,4 @@
-# Video Generate Pro 1.0 · Director's desk
+# Video Generate Pro 1.1 · Director's desk
 
 [English](#english) · [Türkçe](#türkçe) · [Example project](examples/film.json)
 
@@ -67,3 +67,15 @@ python media.py build/all private/assets build/media
 Check report.txt for missing plans or assets. Each ready scene gets a separate scene.zip and contact sheet. Check framing, performance cues and reference order before uploading. Use a fresh output directory for each revision.
 
 Toplu paket için önce build/all oluştur. demo klasörünü private/assets/E01S01 olarak kopyala. Her sahnenin plan.json dosyasını ve medyasını ilgili sahne klasörüne koy. Süre ve görsel sırası film kaydıyla aynı olmalı. Referansları **dosya.jpg | görevi** biçiminde yaz. Diyalog varsa zamanlanmış SRT dosyasını extra listesine ekle ve dialogue değerini true yap. Yukarıdaki komut hazır sahneleri paketler. Eksik dosyaları report.txt içinde gösterir.
+
+## 1.1 — Continuity and web
+
+**Browser.** Save project exports a VGP-draft.json with form choices and text. Open project restores a draft or loads a project.json manifest into Continue. Continue and Repair include the loaded manifest in the exported brief. Other formats exclude it. Review the brief before sharing; media is never embedded. Use film.py with project.json, not VGP-draft.json.
+
+**Checks.** See examples/film.json for optional state_out → state_in maps. Match stable keys and string values exactly. On approval record actual_state manually in the new project.json; a new review clears obsolete observations. Open continuity.md in production.zip. Differences and unknown incoming fields are advisory, not computer vision. A cut skips this comparison. With step or hybrid, --review E01S02 repair "note" targets that scene even when earlier drafts remain.
+
+**GitHub Pages.** Publish only a clean public repository. Settings → Pages → Deploy from a branch → main → / (root) → Save. The page uses relative URLs and runs without a server backend. Keep drafts, assets and exports out of the public repository. To check the form logic locally run node tests/studio.cjs with Node 20+; rebuild adapters and the embedded brief with python tools/adapters.py.
+
+**Türkçe.** Projeyi kaydet formu VGP-draft.json olarak indirir. Proje aç taslağı geri yükler veya project.json dosyasını Devam modunda açar. Devam ve Düzeltme modlarında yüklediğin plan yönetmen dosyasına dahil olur; yeni filmde dahil olmaz. Medya dosyalarını ayrıca sakla. Python için taslağı değil project.json kullan.
+
+Örnekteki state_out ve state_in alanlarını aynı anahtarlarla doldur. Onaydan sonra yeni project.json içine gerçekten gördüğün durumları actual_state olarak yaz. Yeni değerlendirme eski gözlemleri temizler. production.zip içindeki continuity.md çelişkileri listeler; videoyu kendi başına analiz etmez. Bilinçli kesmelerde transition: cut kullan. GitHub Pages için yalnızca herkese açık dosyaların olduğu depoda Settings → Pages → Deploy from a branch → main → / (root) → Save seç.

@@ -4,6 +4,8 @@
 
 **Hikâyeni anlat. Filmini sahne sahne yönet.**
 
+**1.1 · Çekim öncesi hazırlık.** `index.html` ile taslağı kaydet, tekrar aç veya film planını yükle. Tarayıcı yönetmen dosyasını hazırlar, Python prova videosunu oluşturur. Nihai videoyu seçtiğin serviste üretirsin. [Devamlılık ve web](START.md#11--continuity-and-web)
+
 [**Projeyi indir**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [English](README.md) · [Başlangıç rehberi](START.md#türkçe) · [Demoyu izle](docs/demo.mp4) · [MIT](LICENSE)
 
 ![Son Sinyal — yağmurlu peronda bir görevli ve bir fener](demo/platform.jpg)
