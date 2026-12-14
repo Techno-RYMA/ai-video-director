@@ -4,7 +4,7 @@
 
 **Sen sahneyi anlat. Asistan çekimi planlasın. Son videoyu Seedance 2.5’te sen üret.**
 
-[**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
+[**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Web sitesi](https://techno-ryma.github.io/video-generate-pro/) · [Sürüm](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
 
 [![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
 
@@ -26,7 +26,7 @@
 | **Dizi** | **Devam** | **Onarım** |
 | Bölümler arasında tutarlılık | Onaylı klipten devam | Sorunlu anı tek tek düzelt |
 
-**Alternatif: tarayıcı formu.** [Kaynak kodu indir](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip), arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
+**Alternatif: tarayıcı formu.** [Çevrimiçi aç](https://techno-ryma.github.io/video-generate-pro/#studio) veya [kaynak kodu indir](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip), arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
 
 1. **Full** ile tüm bekleyen sahnelerin promptlarını hazırla.
 2. **Hybrid** ile filmi baştan sona planla, gerçek çıktıyı kontrol ederek ilerle.
