@@ -1,0 +1,11 @@
+{
+  "target": 12, "guide": 12, "fps": 24, "size": [1280, 720],
+  "output": "guide.mp4", "images": ["platform.jpg"],
+  "prompt": "prompt.txt", "handoff": "handoff.md", "archive": "scene.zip",
+  "tags": ["@Video 1", "@Image 1"],
+  "shots": [
+    {"file":"platform.jpg","duration":4,"from":[0.5,0.5,1],"to":[0.545,0.52,1.10]},
+    {"file":"platform.jpg","duration":3,"from":[0.73,0.78,2.3],"to":[0.73,0.80,2.75]},
+    {"file":"platform.jpg","duration":5,"from":[0.75,0.26,1.86],"to":[0.78,0.236,2.2]}
+  ]
+}

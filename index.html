@@ -1,0 +1,61 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Video Generate Pro — Techno-RYMA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e10;color:#f3f0e8;font:17px/1.55 Arial,sans-serif;--a:#ff7846;--b:#283338}main,nav,footer{width:min(1180px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,footer{padding:24px 0}a,button{color:inherit;text-decoration:none;cursor:pointer}button,.btn{border:1px solid #607074;border-radius:5px;background:none;font:600 14px Arial;padding:14px 19px;display:inline-block}button:hover,a:hover{color:var(--a)}button:focus-visible,a:focus-visible{outline:3px solid white}.hot,.hot:hover,button[aria-current=true]{background:var(--a);color:#101417;border-color:var(--a)}.brand{font-weight:900;letter-spacing:-1px;font-size:22px}.brand i{color:var(--a);font-style:normal}small,.tag,footer{font:12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase}.tag{color:var(--a)}header{background:linear-gradient(90deg,#02090ce6,transparent 72%),url('demo/platform.jpg') center/cover;padding:clamp(35px,6vw,90px) 6%;border-radius:10px}h1,h2,h3,p{margin:0}h1{font:bold clamp(54px,8.2vw,110px)/.9 Arial;letter-spacing:-.075em;margin:28px 0}em{font:italic 1.06em/.9 Georgia;color:#ff9164;letter-spacing:-.06em}p{color:#b8c6c8}header p{max-width:440px;color:#ebf0ee;margin:0 0 28px}section{padding:65px 0;border-bottom:1px solid var(--b)}h2{font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-.05em;margin:14px 0 26px}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:4%;align-items:center}video{width:100%;background:#000;display:block;border-radius:6px}aside button{display:block;width:100%;text-align:left;margin:8px 0;padding:17px;font-size:16px}aside p{font-size:15px;padding:10px 0}pre{background:#101b20;padding:19px;color:#9ce5d9;overflow:auto;border-left:2px solid #9ce5d9}details{border-top:1px solid var(--b);padding:18px 0}summary{cursor:pointer;font-weight:bold}details p{padding-top:12px;max-width:800px}.stat{font-size:clamp(50px,8vw,100px);letter-spacing:-.08em;line-height:1;font-weight:bold}.stat small{display:block;margin-bottom:8px;letter-spacing:1px}label{display:inline-grid;gap:4px;margin:12px 10px 0 0;font-size:14px}input{background:#101b20;color:white;border:1px solid #44616a;font-size:18px;padding:10px;width:112px}output{display:block;color:#98e3d6;margin-top:16px}footer{color:#a2afb1}html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}
+@media(max-width:760px){.grid{display:block}aside,.stat{margin-top:24px}section{padding:38px 0}header{padding:215px 6% 32px;background:linear-gradient(0deg,#02090c 20%,transparent 93%),url('demo/platform.jpg') 75% top/auto 360px no-repeat}nav a:not(.brand){display:none}footer{font-size:10px}.btn{margin:4px 2px 4px 0;padding:13px}h1{font-size:clamp(44px,12vw,68px)}pre{font-size:13px}}
+</style>
+<nav><a class="brand" href="#">VGP<i>///</i></a><a href="#demo">Demo</a><a href="#run"><span lang="tr">Kurulum</span><span lang="en">Setup</span></a><a href="#faq">FAQ</a><button id="lang">EN</button></nav>
+<main><header><div class="tag">TECHNO-RYMA &nbsp; / &nbsp; OPEN SOURCE &nbsp; 0.1</div><h1>Video<br>Generate <em>Pro</em></h1>
+<p lang="tr">Önce kurguyu gör. Sonra üret.<br>Seedance 2.5 için kadrajı, kesmeleri ve referansları tek bir çekim paketinde topla.</p><p lang="en">See the cut before you generate. Bring framing, timing and references together in one scene pack for Seedance 2.5.</p>
+<a class="btn hot" href="#demo">▶ &nbsp; <span lang="tr">Demoyu izle</span><span lang="en">Watch demo</span></a> <a class="btn" href="#run"><span lang="tr">Hemen dene ↓</span><span lang="en">Try it ↓</span></a></header>
+<section id="demo"><span class="tag">01 / THE LAST SIGNAL &nbsp; · &nbsp; 12 SEC</span><h2 lang="tr">Bir ışık. İki vuruş. Üç plan.</h2><h2 lang="en">One light. Two knocks. Three shots.</h2>
+<div class="grid"><video playsinline controls muted preload="metadata" poster="demo/platform.jpg" src="docs/demo.mp4"></video>
+<aside><small lang="tr">Plana atla</small><small lang="en">Jump to shot</small>
+<button data-sec="0" aria-current="true">00:00　 <span lang="tr">Peron</span><span lang="en">The platform</span></button>
+<button data-sec="4">00:04　 <span lang="tr">Fener</span><span lang="en">The lantern</span></button>
+<button data-sec="7">00:07　 <span lang="tr">Bakış</span><span lang="en">The glance</span></button>
+<p lang="tr">Tek görselle hazırlanmış sessiz kadraj provası. Yağmur ve iki vuruş, üretim promptundaki ses talimatlarıdır.</p><p lang="en">A silent framing rehearsal built from one still. The rain and knocks are sound cues for the generation prompt.</p></aside></div>
+<details><summary><span lang="tr">Üretim promptunu incele</span><span lang="en">Inspect the production prompt</span></summary><p style="white-space:pre-line">THE LAST SIGNAL | 12 seconds | 16:9 | 24 fps
+@Video 1 supplies framing and cut timing only. Play once at real speed. Animate the rain, breath and response naturally.
+@Image 1 defines a single conductor, her cap and vermilion coat, the brass lantern in her hand and the wet platform. Keep her on screen right looking left throughout.
+00–04 Wide. Ease forward along the canopy. A single distant light hangs in blue fog. She listens, still. Rain on metal.
+04–07 Cut to the lantern. Her fingers tighten once around its handle. A gust makes the flame lean. A distant rail hum dies away.
+07–12 Cut to her profile. She hears two quiet knocks from inside the closed station behind her. Her eyes shift first. Hold on her face before she can turn. Keep the source unseen.
+Natural location sound only. No speech, music, text or additional people.
+</p></details></section>
+<section id="run"><div class="tag">02 / LOCAL BUILD</div><h2 lang="tr">İlk paketi oluştur.</h2><h2 lang="en">Build your first pack.</h2>
+<p lang="tr">Kaynak klasöründe Python 3.10+, FFmpeg ve ffprobe ile çalıştır. Yerel prova API anahtarı gerektirmez.</p><p lang="en">From the source folder, use Python 3.10+, FFmpeg and ffprobe. Local rehearsals need no API key.</p>
+<pre>python -m pip install -r requirements.txt
+python vgp.py</pre>
+<p lang="tr">build/take-01 içindeki guide.qc.jpg ile kesmeleri denetle. scene.zip arşivini aç. Önce guide.mp4, sonra platform.jpg dosyasını bağla. Promptu yapıştır ve referansları arayüzde seç.</p><p lang="en">Review guide.qc.jpg under build/take-01. Unzip scene.zip. Attach guide.mp4 then platform.jpg, paste the prompt and bind both references in your generation interface.</p></section>
+<section class="grid"><div><div class="tag">03 / TAKE LOG</div><h2 lang="tr">Kendi oranını ölç.</h2><h2 lang="en">Measure your own results.</h2>
+<p lang="tr">Her sahneyi bir kez say. Yeniden üretmeden kullanılabilen ilk çıktıları gir. Veriler bu sayfada kalır.</p><p lang="en">Count each scene once. Enter first outputs usable without regeneration. Data stays on this page.</p>
+<label><span lang="tr">Toplam</span><span lang="en">Total</span><input id="total" type="number" min="1"></label><label><span lang="tr">İlk üretimde</span><span lang="en">First pass</span><input id="wins" type="number" min="0"></label><output aria-live="polite"></output></div>
+<div class="stat"><small class="tag" lang="tr">İlk üretimde kabul hedefi</small><small class="tag" lang="en">First-pass target</small>90%<small lang="tr">Ölçülen sonuç henüz yok</small><small lang="en">No published results yet</small></div></section>
+<section id="faq"><div class="tag">04 / FAQ</div><h2 lang="tr">Merak edilenler</h2><h2 lang="en">Questions on set</h2>
+<details lang="tr"><summary>Video Generate Pro filmi kendisi mi üretiyor?</summary><p>Kadraj rehberini, kontrol görselini ve yükleme ZIP’ini üretir. Nihai videoyu seçtiğin üretim hizmetinde sen başlatırsın.</p></details>
+<details lang="en"><summary>Does it generate the final film?</summary><p>It renders the framing guide, contact sheet and upload ZIP. You start the final generation in the service you choose.</p></details>
+<details lang="tr"><summary>Seedance 2.5 ile nasıl kullanırım?</summary><p>Çoklu referans destekleyen bir mod seç. Videoyu zamanlama için, görseli kimlik ve mekân için bağla. Etiketleri modelin kendi seçicisinde doğrula. Kullanabildiğin süre ve seçenekleri hesabından kontrol et.</p></details>
+<details lang="en"><summary>How do I use Seedance 2.5?</summary><p>Choose a mode that accepts multiple references. Assign the video to timing and the image to appearance. Verify the chips in the interface and check the durations available to your account.</p></details>
+<details lang="tr"><summary>Ücretsiz mi?</summary><p>Kod MIT lisanslıdır. Yerel demoda servis kredisi harcanmaz. Harici modellerin ücret ve kullanım koşulları kendilerine aittir.</p></details>
+<details lang="en"><summary>What does it cost?</summary><p>The code is MIT licensed. The local demo spends no model credits. External generation services have their own terms and fees.</p></details>
+<details lang="tr"><summary>Yüz neden değişiyor?</summary><p>Aynı oyuncuyu gösteren çelişkili kıyafet ve yüzleri ayır. Bir portreye yüz, diğer kareye yalnızca kostüm görevi ver. Çıktıdaki yüzü ayrıca kontrol et.</p></details>
+<details lang="en"><summary>Why does the face drift?</summary><p>Separate competing wardrobe and face cues. Assign one portrait to identity and one frame to wardrobe. Inspect the generated face after each cut.</p></details>
+<details lang="tr"><summary>Hareketli bir plan kullanabilir miyim?</summary><p>Evet. Plan dosyasında klibin başlangıç saniyesini ve kaynak süresini yaz. Temas ve yürüyüşü önce gerçek klipte ya da 3B provada kur.</p></details>
+<details lang="en"><summary>Can I supply motion?</summary><p>Yes. Specify a clip start and source duration. Rehearse contact and walking in actual footage or 3D before using it as a guide.</p></details>
+<details lang="tr"><summary>Hedef gerçekten %90 mı?</summary><p>Evet, bu bir tasarım hedefi. Performans iddiası için önceden seçilmiş sahneler, ilk çıktılar ve bağımsız değerlendirme gerekiyor. Henüz bir model başarı oranı yayımlamadık.</p></details>
+<details lang="en"><summary>Is 90% a measured result?</summary><p>It is a design target. A performance claim needs predefined scenes, first outputs and independent review. We have no published model success rate.</p></details>
+<details lang="tr"><summary>Hatalı sahneyi nasıl düzeltirim?</summary><p>İlk bozuk kareyi bul. Aynı kesmeyi, oyuncuyu ve ışığı koruyarak yalnızca hatalı hareketi değiştir. İki sürümü aynı zaman kodunda karşılaştır.</p></details>
+<details lang="en"><summary>How do I fix a bad take?</summary><p>Find the first bad frame. Preserve the cut, performer and light while changing one action. Compare both versions at the same timecode.</p></details>
+<details lang="tr"><summary>Yeni sohbette nasıl devam ederim?</summary><p>Onaylı son videoyu ve handoff.md dosyasını birlikte ver. Gerçek son karenin yönünü ve nesne sahibini kontrol ettir.</p></details>
+<details lang="en"><summary>How do I resume in a new session?</summary><p>Provide the approved clip with handoff.md. Verify direction and prop ownership against the real final frame.</p></details></section></main><footer>© 2026 Techno-RYMA · MIT<a href="#">↑ TOP</a></footer>
+<script>
+const qs=s=>document.querySelector(s), v=qs('video'), buttons=[...document.querySelectorAll('[data-sec]')];
+buttons.forEach(b=>b.onclick=()=>{v.currentTime=Number(b.dataset.sec);v.play()});
+v.ontimeupdate=()=>buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===(v.currentTime<4?0:v.currentTime<7?1:2))));
+function calc(){
+ const a=qs('#total').valueAsNumber,b=qs('#wins').valueAsNumber;
+ qs('output').textContent=Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>0&&b>=0&&b<=a?b+' / '+a+' → '+(100*b/a).toFixed(1)+'%':(document.documentElement.lang==='tr'?'Geçerli iki sayı gir.':'Enter two valid counts.');
+}
+qs('#lang').onclick=e=>{let tr=document.documentElement.lang==='tr';document.documentElement.lang=tr?'en':'tr';e.target.textContent=tr?'TR':'EN';if(qs('output').textContent)calc()};
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);
+</script></html>
