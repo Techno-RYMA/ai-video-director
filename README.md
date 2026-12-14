@@ -1,16 +1,20 @@
 # Video Generate Pro 🎬
 
-### AI Film Director & Long-Form Video Planner
+### Film direction with ChatGPT & Claude for Seedance 2.5
 
-**Tell your story. Direct an entire movie, one scene at a time.**
+**Describe the scene. Let your assistant plan the shoot. Render the final take in Seedance 2.5.**
 
-**1.1 · Preproduction, not generation.** Open `index.html` to save or reopen a draft, or import a film manifest. The browser prepares the brief; Python builds guides; your chosen service renders the final video. [Continuity & hosting](START.md#11--continuity-and-web)
+[**Download the skill ZIP**](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
 
-**Local video setup:** Windows: `setup.cmd` · macOS/Linux: `sh setup.sh` · [Requirements](START.md#setup--kurulum). No setup for browser briefs.
+[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
 
-[![Version](https://img.shields.io/badge/version-1.1-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
+1. **Start in ChatGPT or Claude.** Import the ZIP where skill import is available. If your chat can extract files, attach it and try the request below. Text only? Paste the [ChatGPT instructions](adapters/chatgpt.txt) or the [universal brief](adapters/universal.md).
+2. **Tell your story.** Include any cast, location and prop references or your last approved clip. Get a shot plan, timed prompt and reference order. With code execution and media tools, the assistant can also build a framing video and a scene ZIP.
+3. **Render in Seedance 2.5.** Extract the returned `scene.zip`, bind the guide and images in order, and paste the prompt. Bring the take back for review, repair or the next scene.
 
-[**Download the toolkit**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [Türkçe](README.tr.md) · [Start here](START.md) · [Watch the guide](docs/demo.mp4)
+> Read SKILL.md in the package. A conductor waits on a rainy platform. Two knocks come from a locked room. Cut before we see who’s inside. Prepare one 12-second Seedance 2.5 scene using the included platform image. If your environment supports it, deliver the scene ZIP and a separate prompt.
+
+**No local installation needed to start.** The ZIP bundles directing instructions, Python scripts, a Blender example and sample assets, not the programs themselves. Text-only assistants can prepare the plan and prompts but cannot render files. [Gemini](adapters/gemini.txt) is an additional text option.
 
 ![The Last Signal — a conductor, a lantern and a light in the rain](demo/platform.jpg)
 
@@ -24,7 +28,7 @@ From a single 12-second insert to a complete feature plan, keep one record of th
 | **Series** | **Continue** | **Repair** |
 | Carry decisions across episodes | Resume from an approved clip | Fix one broken cue at a time |
 
-**Download → extract → open index.html → Try it.** Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
+**Optional browser form:** [Download the full repository](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) → extract → open index.html → Try it. Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
 
 ```mermaid
 flowchart TD
@@ -69,7 +73,9 @@ Open **index.html** locally for an interactive English/Turkish demo, shot select
 
 ![Nine frames in three rows showing the wide shot, lantern and profile](docs/frames.jpg)
 
-## Build a scene pack
+## Optional local scene builder
+
+From the full source archive run `setup.cmd` on Windows or `sh setup.sh` on macOS/Linux. [Setup guide](START.md#setup--kurulum). For manual installation:
 
 Install Python 3.10+, [FFmpeg](https://ffmpeg.org/download.html) with libx264 and ffprobe on PATH. Run from the extracted repository in a fresh virtual environment.
 

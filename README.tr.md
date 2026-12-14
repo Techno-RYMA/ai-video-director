@@ -1,14 +1,20 @@
 # Video Generate Pro 🎬
 
-### Yapay zekâ ile tek sahneden uzun metrajlı filme
+### ChatGPT ve Claude ile Seedance 2.5 için film yönetmenliği
 
-**Hikâyeni anlat. Filmini sahne sahne yönet.**
+**Sen sahneyi anlat. Asistan çekimi planlasın. Son videoyu Seedance 2.5’te sen üret.**
 
-**1.1 · Çekim öncesi hazırlık.** `index.html` ile taslağı kaydet, tekrar aç veya film planını yükle. Tarayıcı yönetmen dosyasını hazırlar, Python prova videosunu oluşturur. Nihai videoyu seçtiğin serviste üretirsin. [Devamlılık ve web](START.md#11--continuity-and-web)
+[**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
 
-**Yerel video kurulumu:** Windows: `setup.cmd` · macOS/Linux: `sh setup.sh` · [Kurulum rehberi](START.md#setup--kurulum). Sadece form için kurulum yok.
+[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
 
-[**Projeyi indir**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [English](README.md) · [Başlangıç rehberi](START.md#türkçe) · [Demoyu izle](docs/demo.mp4) · [MIT](LICENSE)
+1. **ChatGPT veya Claude:** Beceri içe aktarma varsa ZIP’i yükle. Sohbet arşiv açabiliyorsa dosyayı ekleyip aşağıdaki örneği gönder. Yalnızca metin destekleniyorsa [ChatGPT talimatını](adapters/chatgpt.txt) veya [ortak talimatı](adapters/universal.md) kopyala.
+2. **Hikâyeni anlat.** Varsa karakter, mekân, eşya görsellerini ve onaylı son çekimi ekle. Asistan planı, zamanlı promptu ve referans sırasını hazırlar. Kod ve medya araçları uygunsa kadraj videosunu ve sahne ZIP’ini de oluşturur.
+3. **Seedance 2.5’te üret.** Asistanın verdiği `scene.zip` dosyasını aç. Rehber videoyu ve görselleri belirtilen sırada bağla, promptu yapıştır. Sonucu asistana geri ver; onaylı kareden devam et veya hatayı düzelt.
+
+> Paketteki SKILL.md’yi oku. Yağmurlu bir peronda tren bekleyen görevli, kilitli odadan iki vuruş duyuyor. Kim olduğunu göstermeden kes. Seedance 2.5 için 12 saniyelik tek sahne hazırla. Örnek peron görselini kullan. Ortamın uygunsa sahne ZIP’ini ve ayrı promptu teslim et.
+
+**Başlamak için bilgisayarına kurulum gerekmez.** ZIP’te yönetmen talimatları, Python betikleri, Blender örneği ve deneme dosyaları var. Programların kendisi yok. Dosya çalıştıramayan asistan yalnızca metin hazırlayabilir. [Gemini](adapters/gemini.txt) ek bir seçenektir.
 
 ![Son Sinyal — yağmurlu peronda bir görevli ve bir fener](demo/platform.jpg)
 
@@ -20,7 +26,7 @@
 | **Dizi** | **Devam** | **Onarım** |
 | Bölümler arasında tutarlılık | Onaylı klipten devam | Sorunlu anı tek tek düzelt |
 
-Arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
+**Alternatif: tarayıcı formu.** [Kaynak kodu indir](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip), arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
 
 1. **Full** ile tüm bekleyen sahnelerin promptlarını hazırla.
 2. **Hybrid** ile filmi baştan sona planla, gerçek çıktıyı kontrol ederek ilerle.
@@ -50,7 +56,9 @@ Kaynak klasöründeki **index.html** dosyasını aç. Peron, fener ve bakış d�
 
 Demo tek bir görselin farklı kadrajlarını kullanır. Sesler ve oyuncu hareketleri üretim talimatında yer alır.
 
-## Kurulum ve ilk deneme
+## İsteğe bağlı yerel kurulum
+
+Tam kaynak arşivinde Windows için `setup.cmd`, macOS/Linux için `sh setup.sh` kullan. [Kurulum rehberi](START.md#setup--kurulum). Elle kurmak istersen:
 
 Python 3.10 veya üzerini kur. [FFmpeg](https://ffmpeg.org/download.html) paketinde libx264 ve ffprobe bulunduğundan emin ol. Terminalde kaynak klasörünü aç. Windows'ta gerekirse python yerine py kullan.
 

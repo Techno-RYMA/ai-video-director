@@ -1,29 +1,12 @@
-# Video Generate Pro 1.1 · Director's desk
+# Video Generate Pro 1.2 · Director's desk
 
 [English](#english) · [Türkçe](#türkçe) · [Example project](examples/film.json)
 
-## Setup · Kurulum
-
-**Sadece yapay zekâ ile çalışacaksan:** ZIP’i çıkar, index.html aç. Python, Blender veya API anahtarı gerekmez. VGP-Brief.txt talimat içerir, programları yüklemez. Asistanın dosya çalıştırma imkânı varsa kendi ortamını kontrol etsin. Metinle sınırlıysa plan ve prompt alabilirsin, gerçek MP4 veya ZIP için uygun ortam gerekir.
-
-**Kendi bilgisayarında:** Önce ZIP'i tamamen çıkar. Windows’ta setup.cmd dosyasını çift tıkla. Y onaylar, N reddeder. Python 3.10+ yoksa WinGet mevcut olduğunda Python 3.12 kurulumunu önerir. Sistem paketleri sonrası pencereyi kapatıp setup.cmd dosyasını yeniden aç. Sanal ortam ve Pillow için ayrıca izin ister. FFmpeg testi başarısızsa WinGet üzerinden Gyan.FFmpeg önerir. WinGet yoksa veya paket bulunamıyorsa aşağıdaki bağlantıları kullan. macOS/Linux’ta proje dizininde sh setup.sh çalıştır; Python ve FFmpeg sistem kurulumu manueldir. Debian/Ubuntu'da gerekirse python3-venv paketini kur. Blender yalnızca isteğe bağlı 3D örneği içindir.
-
-**Brief only:** Extract the ZIP and open index.html. No local Python or API key needed. An assistant with execution tools can check its own environment. Text-only assistants cannot render MP4 files or build actual ZIP archives.
-
-**Local render:** Extract the ZIP. Windows: run setup.cmd. It asks before creating .venv or installing Pillow. For missing system tools it can offer Python 3.12 and Gyan.FFmpeg through WinGet. Inspect package details before approving. Reopen setup.cmd after each system install. Without WinGet, use the manual links below. macOS/Linux: run sh setup.sh; install Python and FFmpeg separately. Debian/Ubuntu may need python3-venv. Installation may need internet and system permissions; no administrator account is required just to open the form.
-
-| Goal / Amaç | Windows | macOS / Linux |
-|---|---|---|
-| Check only / Sadece kontrol | `.venv\\Scripts\\python.exe doctor.py` | `.venv/bin/python doctor.py` |
-| Demo | `.venv\\Scripts\\python.exe vgp.py` | `.venv/bin/python vgp.py` |
-
-[Python 3.10+](https://www.python.org/downloads/) · [FFmpeg with ffprobe and libx264](https://ffmpeg.org/download.html) · [Blender (optional 3D)](https://www.blender.org/download/)
-
-For the examples below, use the same Python interpreter as above instead of plain python. The read-only doctor checks the current environment, not a remote assistant. It verifies a one-frame H.264 encode. Blender detection only checks PATH. If 3D is needed, launch the script in Blender, not ordinary Python.
-
 ## English
 
-Download the repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give VGP-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
+Start with [one ZIP](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) for ChatGPT or Claude. Import it as a skill where available, or ask a file-capable assistant to extract it and follow SKILL.md. Describe the shot and request a Seedance 2.5 package. Keep the returned project.json and the last approved clip for the next session.
+
+**Optional form:** Download the full repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give VGP-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
 
 | Assistant | Setup |
 | --- | --- |
@@ -32,7 +15,7 @@ Download the repository, extract it, open **index.html** locally and choose **Tr
 | Gemini | Put [these instructions](adapters/gemini.txt) into a custom Gem. Attach your current project as context. |
 | Other assistants | Paste [universal.md](adapters/universal.md) and the story. |
 
-The ZIP contains instructions. Python, Blender and external rendering run separately. No AI account credentials belong in the project. These formats share the same directing brief. Actual file, image and video tools depend on the host. External accounts have not been tested end to end.
+The ZIP includes SKILL.md, a license and scripts/ with the Python tools, sample film, platform image, test scene and optional Blender example. In a writable folder run `python /path/to/video-generate-pro/scripts/doctor.py` then `python /path/to/video-generate-pro/scripts/vgp.py --out demo-take` for the packaged sample. The HTML form and local installers belong to the full repository only. Python, FFmpeg and Blender are not bundled. No AI account credentials belong in the project. These formats share the same directing brief. Actual file, image and video tools depend on the host. External accounts have not been tested end to end.
 
 ### Six jobs, three workflows
 
@@ -63,7 +46,9 @@ The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the
 
 ## Türkçe
 
-Projeyi indir, arşivi çıkar ve **index.html** dosyasını aç. **Hemen dene** bölümünde tek sahneyi, kısa filmi, uzun filmi, diziyi, devamı veya onarımı seç. Öykünü yaz, referans tercihini belirle ve yönetmen dosyasını indir. ChatGPT, Claude veya Gemini'ye dosyayı verip “Bu talimatlara göre filmi planla ve project.json oluştur” yaz. Devam ederken güncel proje dosyanı ve onaylı son klibi de ekle.
+Önce ChatGPT veya Claude için [tek ZIP’i indir](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip). Destekleniyorsa beceri olarak içe aktar. Dosya açabilen bir asistana “Arşivi aç, SKILL.md’yi takip et. Anlatacağım sahneyi Seedance 2.5 için hazırla” diyebilirsin. Betikler, örnek film planı ve örnek medya scripts/ içindedir. ZIP’i eklemek tek başına kod çalıştırma yetkisi vermez.
+
+**Alternatif form:** Tam kaynak arşivini indir, arşivi çıkar ve **index.html** dosyasını aç. **Hemen dene** bölümünde tek sahneyi, kısa filmi, uzun filmi, diziyi, devamı veya onarımı seç. Öykünü yaz, referans tercihini belirle ve yönetmen dosyasını indir. ChatGPT, Claude veya Gemini'ye dosyayı verip “Bu talimatlara göre filmi planla ve project.json oluştur” yaz. Devam ederken güncel proje dosyanı ve onaylı son klibi de ekle.
 
 - ChatGPT için [proje talimatları](adapters/chatgpt.txt), desteklenen ortamlarda [beceri paketi](adapters/video-generate-pro.zip).
 - Claude için [beceri paketi](adapters/video-generate-pro.zip), Gemini için [Gem talimatları](adapters/gemini.txt).
@@ -71,9 +56,28 @@ Projeyi indir, arşivi çıkar ve **index.html** dosyasını aç. **Hemen dene**
 
 **Full** tüm bekleyen sahnelerin promptlarını çıkarır. **Hybrid** bütün filmi planlar ve ilk bekleyen sahneyi hazırlar. **Step** onaylananları ve sıradaki sahneyi gösterir. Her mod elindeki proje kaydını korur. Uzun bir sahneyi modelin desteklediği çekim sürelerine böl. Bir bölümden diğerine zaman atlıyorsan transition alanına cut yaz.
 
-Yukarıdaki dört komut örnek proje üzerinden toplu üretim planını, hibrit başlangıcı, onayı ve düzeltmeyi gösterir. Kendi filmin için examples/film.json yerine asistanın hazırladığı dosyayı kullan. Her denemede yeni klasör seç. **production.zip** metin paketidir. Zaman çizelgesi, referans listesi, devam notları ve promptları içerir. Gerçek görseller için demo klasörünü kopyala, planı ve medyayı değiştir, prompta video etiketini ekle ve [medya paketini oluştur](README.tr.md). Nihai çekimleri kendi video hizmetinde üret, kurguda birleştir. Sohbet değişince en güncel project.json ile onaylı klibi birlikte yükle.
+İngilizce bölümündeki dört komut örnek proje üzerinden toplu üretim planını, hibrit başlangıcı, onayı ve düzeltmeyi gösterir. Kendi filmin için examples/film.json yerine asistanın hazırladığı dosyayı kullan. Her denemede yeni klasör seç. **production.zip** metin paketidir. Zaman çizelgesi, referans listesi, devam notları ve promptları içerir. Gerçek görseller için demo klasörünü kopyala, planı ve medyayı değiştir, prompta video etiketini ekle ve [medya paketini oluştur](README.tr.md). Nihai çekimleri kendi video hizmetinde üret, kurguda birleştir. Sohbet değişince en güncel project.json ile onaylı klibi birlikte yükle.
 
 [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Gemini](https://support.google.com/gemini/answer/15235603) · [Seedance](https://seed.bytedance.com/en/seedance2_5)
+
+## Setup · Kurulum
+
+**İsteğe bağlı tarayıcı formu:** Beceri ZIP’i yerine tam kaynak arşivini çıkar, index.html aç. Python, Blender veya API anahtarı gerekmez. VGP-Brief.txt talimat içerir, programları yüklemez. Asistanın dosya çalıştırma imkânı varsa kendi ortamını kontrol etsin. Metinle sınırlıysa plan ve prompt alabilirsin, gerçek MP4 veya ZIP için uygun ortam gerekir.
+
+**Kendi bilgisayarında:** Önce tam kaynak ZIP'i tamamen çıkar. Windows’ta setup.cmd dosyasını çift tıkla. Y onaylar, N reddeder. Python 3.10+ yoksa WinGet mevcut olduğunda Python 3.12 kurulumunu önerir. Sistem paketleri sonrası pencereyi kapatıp setup.cmd dosyasını yeniden aç. Sanal ortam ve Pillow için ayrıca izin ister. FFmpeg testi başarısızsa WinGet üzerinden Gyan.FFmpeg önerir. WinGet yoksa veya paket bulunamıyorsa aşağıdaki bağlantıları kullan. macOS/Linux’ta proje dizininde sh setup.sh çalıştır; Python ve FFmpeg sistem kurulumu manueldir. Debian/Ubuntu'da gerekirse python3-venv paketini kur. Blender yalnızca isteğe bağlı 3D örneği içindir.
+
+**Optional browser form:** Extract the full source archive (not the skill ZIP) and open index.html. No local Python or API key needed. An assistant with execution tools can check its own environment. Text-only assistants cannot render MP4 files or build actual ZIP archives.
+
+**Local render:** Extract the full source archive. Windows: run setup.cmd. It asks before creating .venv or installing Pillow. For missing system tools it can offer Python 3.12 and Gyan.FFmpeg through WinGet. Inspect package details before approving. Reopen setup.cmd after each system install. Without WinGet, use the manual links below. macOS/Linux: run sh setup.sh; install Python and FFmpeg separately. Debian/Ubuntu may need python3-venv. Installation may need internet and system permissions; no administrator account is required just to open the form.
+
+| Goal / Amaç | Windows | macOS / Linux |
+|---|---|---|
+| Check only / Sadece kontrol | `.venv\\Scripts\\python.exe doctor.py` | `.venv/bin/python doctor.py` |
+| Demo | `.venv\\Scripts\\python.exe vgp.py` | `.venv/bin/python vgp.py` |
+
+[Python 3.10+](https://www.python.org/downloads/) · [FFmpeg with ffprobe and libx264](https://ffmpeg.org/download.html) · [Blender (optional 3D)](https://www.blender.org/download/)
+
+For the command examples in this guide, use the same Python interpreter as above instead of plain python. The read-only doctor checks the current environment, not a remote assistant. It verifies a one-frame H.264 encode. Blender detection only checks PATH. If 3D is needed, launch the script in Blender, not ordinary Python.
 
 ## Batch media export · Toplu medya paketi
 
@@ -87,7 +91,7 @@ Check report.txt for missing plans or assets. Each ready scene gets a separate s
 
 Toplu paket için önce build/all oluştur. demo klasörünü private/assets/E01S01 olarak kopyala. Her sahnenin plan.json dosyasını ve medyasını ilgili sahne klasörüne koy. Süre ve görsel sırası film kaydıyla aynı olmalı. Referansları **dosya.jpg | görevi** biçiminde yaz. Diyalog varsa zamanlanmış SRT dosyasını extra listesine ekle ve dialogue değerini true yap. Yukarıdaki komut hazır sahneleri paketler. Eksik dosyaları report.txt içinde gösterir.
 
-## 1.1 — Continuity and web
+## 1.2 — Continuity and web
 
 **Browser.** Save project exports a VGP-draft.json with form choices and text. Open project restores a draft or loads a project.json manifest into Continue. Continue and Repair include the loaded manifest in the exported brief. Other formats exclude it. Review the brief before sharing; media is never embedded. Use film.py with project.json, not VGP-draft.json.
 
