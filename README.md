@@ -4,7 +4,7 @@
 
 **Describe the scene. Let your assistant plan the shoot. Render the final take in Seedance 2.5.**
 
-[**Download the skill ZIP**](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
+[**Download the skill ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Live website](https://techno-ryma.github.io/video-generate-pro/) · [Release](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
 
 [![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
 
@@ -28,7 +28,7 @@ From a single 12-second insert to a complete feature plan, keep one record of th
 | **Series** | **Continue** | **Repair** |
 | Carry decisions across episodes | Resume from an approved clip | Fix one broken cue at a time |
 
-**Optional browser form:** [Download the full repository](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) → extract → open index.html → Try it. Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](adapters/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
+**Optional browser form:** [Open it online](https://techno-ryma.github.io/video-generate-pro/#studio) or [download the full repository](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) → extract → open index.html → Try it. Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
 
 ```mermaid
 flowchart TD
