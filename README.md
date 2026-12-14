@@ -1,10 +1,12 @@
 # Video Generate Pro 🎬
 
-### AI Long Video Maker & Film Director
+### AI Film Director & Long-Form Video Planner
 
 **Tell your story. Direct an entire movie, one scene at a time.**
 
-[![Version](https://img.shields.io/badge/version-1.0-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
+**1.1 · Preproduction, not generation.** Open `index.html` to save or reopen a draft, or import a film manifest. The browser prepares the brief; Python builds guides; your chosen service renders the final video. [Continuity & hosting](START.md#11--continuity-and-web)
+
+[![Version](https://img.shields.io/badge/version-1.1-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
 
 [**Download the toolkit**](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) · [Türkçe](README.tr.md) · [Start here](START.md) · [Watch the guide](docs/demo.mp4)
 

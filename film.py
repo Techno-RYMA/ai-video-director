@@ -1,4 +1,4 @@
-"""Video Generate Pro 1.0 | Turn a director's scene manifest into a production book."""
+"""Video Generate Pro 1.1 | Turn a director's scene manifest into a production book."""
 import argparse
 import csv
 import json
@@ -36,24 +36,57 @@ def validate(doc):
         require(isinstance(s["refs"], list) and all(isinstance(v, str) and v.strip() for v in s["refs"]), "Bad references")
         require(s["status"] in STATES, "Unknown status")
         require(s.get("transition","continuous") in {"continuous","cut"}, "Invalid transition")
+        for field in ("state_in","state_out","actual_state"):
+            state=s.get(field,{})
+            require(isinstance(state,dict) and all(
+                isinstance(k,str) and k.strip() and isinstance(v,str) and v.strip()
+                for k,v in state.items()),f"{key}: invalid {field}")
         if s["status"] == "approved":
             fields(s, "actual")
         if s["status"] == "repair":
             fields(s, "problem")
 
 
-def export(doc, out, workflow=None):
+def continuity_report(scenes):
+    """Compare explicit facts, not guesses about prose or pixels."""
+    notes=[]
+    for prev,scene in zip(scenes,scenes[1:]):
+        if scene.get("transition")=="cut":
+            continue
+        approved=prev["status"]=="approved"
+        source="actual_state" if approved else "state_out"
+        before=prev.get(source,{})
+        after=scene.get("state_in",{})
+        pair=prev["id"]+" → "+scene["id"]
+        if approved and prev["actual"].strip()!=scene["start"].strip():
+            notes.append(f"{pair}: opening differs from approved exit; review before rendering.")
+        for k in sorted(before.keys() & after.keys()):
+            if before[k].strip()!=after[k].strip():
+                notes.append(f"{pair}: {k} ({source}): {before[k]} → {after[k]}")
+        for k in sorted(after.keys()-before.keys()):
+            notes.append(f"{pair}: unverified {k}; no {source} value.")
+    return notes
+
+
+def export(doc, out, workflow=None, *, repair_id=None):
     validate(doc)
     scenes = doc["scenes"]
     mode = workflow or doc["workflow"]
     require(mode in MODES, "Unknown workflow")
     pending = [i for i,s in enumerate(scenes) if s["status"] != "approved"]
     current = pending[0] if pending else None
+    if repair_id is not None:
+        current = next((i for i in pending if scenes[i]["id"] == repair_id and scenes[i]["status"]=="repair"), None)
+        require(current is not None, "Unknown repair scene")
     out.mkdir(parents=True, exist_ok=False)
     doc = dict(doc, workflow=mode)
     (out/"project.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
     book = [f'# {doc["title"]}', f'{doc["format"]} · {mode} · {doc["model"]}',
             doc["style"], doc["continuity"], "Next: " + (scenes[current]["id"] if pending else "Review final edit")]
+    notes=continuity_report(scenes)
+    (out/"continuity.md").write_text("# Continuity review · metadata only\n\n"+
+        ("\n".join("- "+n for n in notes) if notes else "No explicit conflicts reported. Check footage manually.")+"\n",encoding="utf-8")
+    book.append(f"Continuity: {len(notes)} review item(s). See continuity.md.")
     refs = {}
     clock = 0
     with (out/"timeline.csv").open("x", encoding="utf-8", newline="") as f:
@@ -68,9 +101,8 @@ def export(doc, out, workflow=None):
             if prev:
                 if prev["status"] == "approved":
                     handoff = "Verified previous exit: " + prev["actual"]
-                    if prev["actual"] != opening:
-                        if s.get("transition","continuous") == "continuous":
-                            opening = prev["actual"]
+                    if prev["actual"] != opening and s.get("transition","continuous")=="continuous":
+                        opening = prev["actual"]
                         book.append(f"Review transition into {key} against actual exit before generating.")
                 else:
                     handoff = "Planned previous exit (unverified): " + prev["end"]
@@ -120,10 +152,11 @@ if __name__ == "__main__":
             key,state,note=args.review
             scene=next((s for s in data["scenes"] if s["id"]==key),None)
             require(scene is not None and state in {"repair","approved"} and note.strip(),"Use an existing ID, approved or repair, and a note")
+            scene.pop("actual_state",None)
             scene.pop("actual",None)
             scene.pop("problem",None)
             scene["status"]=state
             scene["actual" if state=="approved" else "problem"]=note
-        print(export(data,args.out,args.mode),"seconds planned in",args.out)
+        print(export(data,args.out,args.mode,repair_id=key if args.review and state=="repair" else None),"seconds planned in",args.out)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         cli.error(str(exc))
