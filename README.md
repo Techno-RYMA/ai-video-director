@@ -4,6 +4,10 @@
 
 **Describe the scene. Let your assistant plan the shoot. Render the final take in Seedance 2.5.**
 
+> **8 out of 10 successful scene directions** — In 8 of 10 video trials, our team found that the shot plan, prompt and references worked together to achieve the intended scene. This small sample does not predict how many videos will be usable.
+>
+> The skill directs the scene. It does not enhance image quality. Planning errors, missing instructions and conflicting references count against the direction score. A model ignoring clear instructions affects the video assessment, not the direction score. [Scoring method](BENCHMARK.md)
+
 [**Download the skill ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Live website](https://techno-ryma.github.io/video-generate-pro/) · [Release](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
 
 [![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
@@ -63,7 +67,7 @@ flowchart TD
 
 ## Try the 12-second scene
 
-Open **index.html** locally for an interactive English/Turkish demo, shot selector, copyable prompt, FAQ and first-pass calculator. Switch to English with **EN**. No server or account needed. The demo shows a silent storyboard rendered from one generated still. The final performance and sound are directions for a model.
+Open **index.html** locally for an interactive English/Turkish demo, shot selector, copyable prompt, FAQ and scene direction calculator. Switch to English with **EN**. No server or account needed. The demo shows a silent storyboard rendered from one generated still. The final performance and sound are directions for a model.
 
 | Time | Frame | What changes |
 | --- | --- | --- |
@@ -121,9 +125,9 @@ Use actual motion for a handoff, a crossing or a stunt. A crop cannot simulate p
 
 ![Three camera setups from the Blender rehearsal](docs/blocking.jpg)
 
-## The 90% goal
+## Scene direction vs. usable footage
 
-**Target only. No measured Seedance acceptance rate yet.** Read the [evaluation protocol](BENCHMARK.md). Help us learn which shots fail by contributing reproducible examples, including unsuccessful ones.
+A passenger gets into the back seat. “Close the door” leaves the door unspecified. If the prompt says “Keep the front door shut. The guard closes the rear door the passenger used” and the guide agrees, closing the front door is a video error. The prompt can pass even if the take needs a reshoot. [How to score both](BENCHMARK.md).
 
 ## FAQ
 
@@ -163,9 +167,9 @@ Yes. Specify a clip start and source duration. Rehearse contact and walking in a
 </details>
 
 <details>
-<summary>Is 90% a measured result?</summary>
+<summary>Does 8/10 mean eight finished videos?</summary>
 
-It is a design target. A performance claim needs predefined scenes, first outputs and independent review. We have no published model success rate.
+No. We review how the plan, prompt and references guided the scene, not how polished the render looks. A model error still matters when deciding whether to use the footage.
 
 </details>
 
