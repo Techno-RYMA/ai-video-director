@@ -1,10 +1,10 @@
-"""Batch VGP media packs from exported prompts and user-approved framing plans."""
+"""Batch AVD media packs from exported prompts and user-approved framing plans."""
 import argparse
 import json
 from pathlib import Path
 import re
 import shutil
-from vgp import build
+from avd import build
 from doctor import require_media
 
 

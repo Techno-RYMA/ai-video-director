@@ -1,7 +1,7 @@
 @echo off
 setlocal
 pushd "%~dp0" || exit /b 1
-echo Video Generate Pro - local media setup / Yerel video kurulumu
+echo AI Video Director - local media setup / Yerel video kurulumu
 echo For prompts only, open index.html. Sadece prompt icin index.html yeterli.
 if exist ".venv\Scripts\python.exe" goto check
 py -3 -c "import sys;sys.exit(sys.version_info < (3,10))" >nul 2>&1
@@ -36,7 +36,7 @@ if errorlevel 1 (
  call :offer Gyan.FFmpeg
  goto stop
 )
-echo READY / HAZIR: .venv\Scripts\python.exe vgp.py
+echo READY / HAZIR: .venv\Scripts\python.exe avd.py
 echo Blender optional / 3D icin: https://www.blender.org/download/
 popd
 pause

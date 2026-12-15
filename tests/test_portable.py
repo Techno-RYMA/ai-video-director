@@ -16,13 +16,13 @@ class PortableSkill(unittest.TestCase):
     def test_isolated_package(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            with zipfile.ZipFile(ROOT / "adapters/video-generate-pro.zip") as archive:
+            with zipfile.ZipFile(ROOT / "adapters/ai-video-director.zip") as archive:
                 self.assertIsNone(archive.testzip())
                 for name in archive.namelist():
-                    self.assertTrue(name.startswith("video-generate-pro/"))
+                    self.assertTrue(name.startswith("ai-video-director/"))
                     self.assertNotIn("..", Path(name).parts)
                 archive.extractall(work)
-            runtime = work / "video-generate-pro/scripts"
+            runtime = work / "ai-video-director/scripts"
             for path in runtime.rglob("*"):
                 if path.is_file():
                     source = ROOT / path.relative_to(runtime)

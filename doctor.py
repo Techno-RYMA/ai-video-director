@@ -47,7 +47,7 @@ def require_media():
 
 
 def main():
-    print("VGP | Browser brief / Tarayici formu: index.html (no installation)")
+    print("AVD | Browser brief / Tarayici formu: index.html (no installation)")
     print("Python:", sys.executable)
     results = check()
     for name, ok in results.items():

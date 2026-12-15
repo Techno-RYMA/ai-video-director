@@ -7,7 +7,7 @@ import unittest
 import zipfile
 
 from film import continuity_report, export
-from vgp import ROOT, build
+from avd import ROOT, build
 
 
 class RevisionTests(unittest.TestCase):

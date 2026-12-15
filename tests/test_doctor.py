@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import doctor
-from vgp import ROOT, build
+from avd import ROOT, build
 
 
 class Preflight(unittest.TestCase):

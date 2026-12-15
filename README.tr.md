@@ -1,4 +1,4 @@
-# Video Generate Pro 🎬
+# AI Video Director — Hikâyenden Filmine 🎬
 
 ### ChatGPT ve Claude ile Seedance 2.5 için film yönetmenliği
 
@@ -8,9 +8,9 @@
 >
 > Beceri, sahnenin nasıl çekileceğini tarif eder; görüntü kalitesini artırmaz. Planlama hataları, eksik talimatlar ve çelişkili referanslar yönlendirme puanını düşürür. Modelin açık bir talimatı uygulamaması bu puana yansımaz; videoyu ayrıca değerlendiririz. [Değerlendirme yöntemi](BENCHMARK.md)
 
-[**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Web sitesi](https://techno-ryma.github.io/video-generate-pro/) · [Sürüm](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
+[**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip) · [Web sitesi](https://techno-ryma.github.io/ai-video-director/) · [Sürüm](https://github.com/Techno-RYMA/ai-video-director/releases/tag/v1.2.0) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
 
-[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/ai-video-director/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/ai-video-director/actions/workflows/test.yml)
 
 1. **ChatGPT veya Claude:** Beceri içe aktarma varsa ZIP’i yükle. Sohbet arşiv açabiliyorsa dosyayı ekleyip aşağıdaki örneği gönder. Yalnızca metin destekleniyorsa [ChatGPT talimatını](adapters/chatgpt.txt) veya [ortak talimatı](adapters/universal.md) kopyala.
 2. **Hikâyeni anlat.** Varsa karakter, mekân, eşya görsellerini ve onaylı son çekimi ekle. Asistan planı, zamanlı promptu ve referans sırasını hazırlar. Kod ve medya araçları uygunsa kadraj videosunu ve sahne ZIP’ini de oluşturur.
@@ -30,7 +30,7 @@
 | **Dizi** | **Devam** | **Onarım** |
 | Bölümler arasında tutarlılık | Onaylı klipten devam | Sorunlu anı tek tek düzelt |
 
-**Alternatif: tarayıcı formu.** [Çevrimiçi aç](https://techno-ryma.github.io/video-generate-pro/#studio) veya [kaynak kodu indir](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip), arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
+**Alternatif: tarayıcı formu.** [Çevrimiçi aç](https://techno-ryma.github.io/ai-video-director/#studio) veya [kaynak kodu indir](https://github.com/Techno-RYMA/ai-video-director/archive/refs/heads/main.zip), arşivi çıkar ve **index.html → Hemen dene** bölümünü aç. Hikâyeni, diyalog dilini, süreyi ve referans tercihini gir. Yönetmen dosyasını indirip [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip), [Gemini](adapters/gemini.txt) veya [başka bir asistana](adapters/universal.md) ver.
 
 1. **Full** ile tüm bekleyen sahnelerin promptlarını hazırla.
 2. **Hybrid** ile filmi baştan sona planla, gerçek çıktıyı kontrol ederek ilerle.
@@ -44,7 +44,7 @@ Asistan hikâyeni yapılandırır. Yerel araçlar zaman çizelgesini, çekim not
 
 Seedance 2.5 için sahne hazırlarken yönetmenin üç kararını görünür kıl. Seyirci nereye bakacak? Hangi anda kesilecek? Sonraki planda hangi ayrıntı korunacak?
 
-Video Generate Pro bu kararları sessiz bir kadraj videosuna, kontrol görseline ve yükleme paketine dönüştürür. Python araçları yerelde çalışır. Son üretimi Dreamina gibi bir hizmette başlatırsın.
+AI Video Director bu kararları sessiz bir kadraj videosuna, kontrol görseline ve yükleme paketine dönüştürür. Python araçları yerelde çalışır. Son üretimi Dreamina gibi bir hizmette başlatırsın.
 
 ## Son Sinyal’i dene
 
@@ -68,7 +68,7 @@ Python 3.10 veya üzerini kur. [FFmpeg](https://ffmpeg.org/download.html) paketi
 
 ```sh
 python -m pip install -r requirements.txt
-python vgp.py
+python avd.py
 ```
 
 1. **build/take-01/guide.qc.jpg** dosyasını aç. Her satır bir planın ilk, orta ve son karesidir.
@@ -81,7 +81,7 @@ python vgp.py
 demo klasörünü private/scene01 olarak kopyala. Görseli, promptu, devam notunu ve [planı](demo/plan.json) güncelle. Tüm girdiler planla aynı dizinde olsun. Yalnız paylaşım hakkın olan dosyaları yayımla.
 
 ```sh
-python vgp.py private/scene01/plan.json --out build/scene01
+python avd.py private/scene01/plan.json --out build/scene01
 python -m unittest discover -s tests -v
 ```
 
@@ -97,7 +97,7 @@ python -m unittest discover -s tests -v
 ## Soru cevap
 
 <details>
-<summary>Video Generate Pro filmi kendisi mi üretiyor?</summary>
+<summary>AI Video Director filmi kendisi mi üretiyor?</summary>
 
 Kadraj rehberini, kontrol görselini ve yükleme ZIP’ini üretir. Nihai videoyu seçtiğin üretim hizmetinde sen başlatırsın.
 
