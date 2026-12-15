@@ -22,5 +22,5 @@ if ! "$py" doctor.py; then
   echo 'FFmpeg: macOS (Homebrew): brew install ffmpeg | Debian/Ubuntu: sudo apt install ffmpeg'
   exit 1
 fi
-echo 'READY / HAZIR: .venv/bin/python vgp.py'
+echo 'READY / HAZIR: .venv/bin/python avd.py'
 echo 'Blender optional / 3D icin: https://www.blender.org/download/'

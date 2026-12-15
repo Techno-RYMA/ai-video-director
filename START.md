@@ -1,21 +1,21 @@
-# Video Generate Pro 1.2 · Director's desk
+# AI Video Director 1.2 · Director's desk
 
 [English](#english) · [Türkçe](#türkçe) · [Example project](examples/film.json)
 
 ## English
 
-Start with [one ZIP](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip) for ChatGPT or Claude. Import it as a skill where available, or ask a file-capable assistant to extract it and follow SKILL.md. Describe the shot and request a Seedance 2.5 package. Keep the returned project.json and the last approved clip for the next session.
+Start with [one ZIP](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip) for ChatGPT or Claude. Import it as a skill where available, or ask a file-capable assistant to extract it and follow SKILL.md. Describe the shot and request a Seedance 2.5 package. Keep the returned project.json and the last approved clip for the next session.
 
-**Optional form:** Download the full repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give VGP-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
+**Optional form:** Download the full repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give AVD-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
 
 | Assistant | Setup |
 | --- | --- |
-| ChatGPT | Paste [project instructions](adapters/chatgpt.txt), or use the [skill ZIP](adapters/video-generate-pro.zip) where skill imports are enabled. |
-| Claude | Import the [skill ZIP](adapters/video-generate-pro.zip) if available or paste [the brief](adapters/universal.md). |
+| ChatGPT | Paste [project instructions](adapters/chatgpt.txt), or use the [skill ZIP](adapters/ai-video-director.zip) where skill imports are enabled. |
+| Claude | Import the [skill ZIP](adapters/ai-video-director.zip) if available or paste [the brief](adapters/universal.md). |
 | Gemini | Put [these instructions](adapters/gemini.txt) into a custom Gem. Attach your current project as context. |
 | Other assistants | Paste [universal.md](adapters/universal.md) and the story. |
 
-The ZIP includes SKILL.md, a license and scripts/ with the Python tools, sample film, platform image, test scene and optional Blender example. In a writable folder run `python /path/to/video-generate-pro/scripts/doctor.py` then `python /path/to/video-generate-pro/scripts/vgp.py --out demo-take` for the packaged sample. The HTML form and local installers belong to the full repository only. Python, FFmpeg and Blender are not bundled. No AI account credentials belong in the project. These formats share the same directing brief. Actual file, image and video tools depend on the host. External accounts have not been tested end to end.
+The ZIP includes SKILL.md, a license and scripts/ with the Python tools, sample film, platform image, test scene and optional Blender example. In a writable folder run `python /path/to/ai-video-director/scripts/doctor.py` then `python /path/to/ai-video-director/scripts/avd.py --out demo-take` for the packaged sample. The HTML form and local installers belong to the full repository only. Python, FFmpeg and Blender are not bundled. No AI account credentials belong in the project. These formats share the same directing brief. Actual file, image and video tools depend on the host. External accounts have not been tested end to end.
 
 ### Six jobs, three workflows
 
@@ -42,16 +42,16 @@ python film.py build/next/project.json --review E01S02 repair "At 4s the ticket 
 
 Open **production.zip**. Use book.md for story order, timeline.csv for timecodes, references.md for requested media and the scene folders for timed prompts and handoff notes. Replace the example with your own project.json. Save the latest project with your approved files. For an episode change set transition to cut. Continuous scenes inherit the actual prior exit. Check the intended movement against it. Recheck downstream approvals manually when revising a prior scene.
 
-The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the media, timing and prompt with the selected scene, add the video tag to the prompt and bind the images in order. Run **python vgp.py private/scene/plan.json --out build/guide01**. Inspect the guide before generating in the chosen model. Model choices in the form are prompt targets, with no API connections. Assemble approved clips in your editor.
+The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the media, timing and prompt with the selected scene, add the video tag to the prompt and bind the images in order. Run **python avd.py private/scene/plan.json --out build/guide01**. Inspect the guide before generating in the chosen model. Model choices in the form are prompt targets, with no API connections. Assemble approved clips in your editor.
 
 ## Türkçe
 
-Önce ChatGPT veya Claude için [tek ZIP’i indir](https://github.com/Techno-RYMA/video-generate-pro/raw/refs/heads/main/adapters/video-generate-pro.zip). Destekleniyorsa beceri olarak içe aktar. Dosya açabilen bir asistana “Arşivi aç, SKILL.md’yi takip et. Anlatacağım sahneyi Seedance 2.5 için hazırla” diyebilirsin. Betikler, örnek film planı ve örnek medya scripts/ içindedir. ZIP’i eklemek tek başına kod çalıştırma yetkisi vermez.
+Önce ChatGPT veya Claude için [tek ZIP’i indir](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip). Destekleniyorsa beceri olarak içe aktar. Dosya açabilen bir asistana “Arşivi aç, SKILL.md’yi takip et. Anlatacağım sahneyi Seedance 2.5 için hazırla” diyebilirsin. Betikler, örnek film planı ve örnek medya scripts/ içindedir. ZIP’i eklemek tek başına kod çalıştırma yetkisi vermez.
 
 **Alternatif form:** Tam kaynak arşivini indir, arşivi çıkar ve **index.html** dosyasını aç. **Hemen dene** bölümünde tek sahneyi, kısa filmi, uzun filmi, diziyi, devamı veya onarımı seç. Öykünü yaz, referans tercihini belirle ve yönetmen dosyasını indir. ChatGPT, Claude veya Gemini'ye dosyayı verip “Bu talimatlara göre filmi planla ve project.json oluştur” yaz. Devam ederken güncel proje dosyanı ve onaylı son klibi de ekle.
 
-- ChatGPT için [proje talimatları](adapters/chatgpt.txt), desteklenen ortamlarda [beceri paketi](adapters/video-generate-pro.zip).
-- Claude için [beceri paketi](adapters/video-generate-pro.zip), Gemini için [Gem talimatları](adapters/gemini.txt).
+- ChatGPT için [proje talimatları](adapters/chatgpt.txt), desteklenen ortamlarda [beceri paketi](adapters/ai-video-director.zip).
+- Claude için [beceri paketi](adapters/ai-video-director.zip), Gemini için [Gem talimatları](adapters/gemini.txt).
 - Diğer asistanlarda [evrensel metni](adapters/universal.md) kullan. Görsel ve video araçları kullandığın hesaba bağlıdır. Harici hesaplarda uçtan uca test yapılmadı.
 
 **Full** tüm bekleyen sahnelerin promptlarını çıkarır. **Hybrid** bütün filmi planlar ve ilk bekleyen sahneyi hazırlar. **Step** onaylananları ve sıradaki sahneyi gösterir. Her mod elindeki proje kaydını korur. Uzun bir sahneyi modelin desteklediği çekim sürelerine böl. Bir bölümden diğerine zaman atlıyorsan transition alanına cut yaz.
@@ -62,7 +62,7 @@ The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the
 
 ## Setup · Kurulum
 
-**İsteğe bağlı tarayıcı formu:** Beceri ZIP’i yerine tam kaynak arşivini çıkar, index.html aç. Python, Blender veya API anahtarı gerekmez. VGP-Brief.txt talimat içerir, programları yüklemez. Asistanın dosya çalıştırma imkânı varsa kendi ortamını kontrol etsin. Metinle sınırlıysa plan ve prompt alabilirsin, gerçek MP4 veya ZIP için uygun ortam gerekir.
+**İsteğe bağlı tarayıcı formu:** Beceri ZIP’i yerine tam kaynak arşivini çıkar, index.html aç. Python, Blender veya API anahtarı gerekmez. AVD-Brief.txt talimat içerir, programları yüklemez. Asistanın dosya çalıştırma imkânı varsa kendi ortamını kontrol etsin. Metinle sınırlıysa plan ve prompt alabilirsin, gerçek MP4 veya ZIP için uygun ortam gerekir.
 
 **Kendi bilgisayarında:** Önce tam kaynak ZIP'i tamamen çıkar. Windows’ta setup.cmd dosyasını çift tıkla. Y onaylar, N reddeder. Python 3.10+ yoksa WinGet mevcut olduğunda Python 3.12 kurulumunu önerir. Sistem paketleri sonrası pencereyi kapatıp setup.cmd dosyasını yeniden aç. Sanal ortam ve Pillow için ayrıca izin ister. FFmpeg testi başarısızsa WinGet üzerinden Gyan.FFmpeg önerir. WinGet yoksa veya paket bulunamıyorsa aşağıdaki bağlantıları kullan. macOS/Linux’ta proje dizininde sh setup.sh çalıştır; Python ve FFmpeg sistem kurulumu manueldir. Debian/Ubuntu'da gerekirse python3-venv paketini kur. Blender yalnızca isteğe bağlı 3D örneği içindir.
 
@@ -73,7 +73,7 @@ The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the
 | Goal / Amaç | Windows | macOS / Linux |
 |---|---|---|
 | Check only / Sadece kontrol | `.venv\\Scripts\\python.exe doctor.py` | `.venv/bin/python doctor.py` |
-| Demo | `.venv\\Scripts\\python.exe vgp.py` | `.venv/bin/python vgp.py` |
+| Demo | `.venv\\Scripts\\python.exe avd.py` | `.venv/bin/python avd.py` |
 
 [Python 3.10+](https://www.python.org/downloads/) · [FFmpeg with ffprobe and libx264](https://ffmpeg.org/download.html) · [Blender (optional 3D)](https://www.blender.org/download/)
 
@@ -93,12 +93,12 @@ Toplu paket için önce build/all oluştur. demo klasörünü private/assets/E01
 
 ## 1.2 — Continuity and web
 
-**Browser.** Save project exports a VGP-draft.json with form choices and text. Open project restores a draft or loads a project.json manifest into Continue. Continue and Repair include the loaded manifest in the exported brief. Other formats exclude it. Review the brief before sharing; media is never embedded. Use film.py with project.json, not VGP-draft.json.
+**Browser.** Save project exports a AVD-draft.json with form choices and text. Open project restores a draft or loads a project.json manifest into Continue. Continue and Repair include the loaded manifest in the exported brief. Other formats exclude it. Review the brief before sharing; media is never embedded. Use film.py with project.json, not AVD-draft.json.
 
 **Checks.** See examples/film.json for optional state_out → state_in maps. Match stable keys and string values exactly. On approval record actual_state manually in the new project.json; a new review clears obsolete observations. Open continuity.md in production.zip. Differences and unknown incoming fields are advisory, not computer vision. A cut skips this comparison. With step or hybrid, --review E01S02 repair "note" targets that scene even when earlier drafts remain.
 
 **GitHub Pages.** Publish only a clean public repository. Settings → Pages → Deploy from a branch → main → / (root) → Save. The page uses relative URLs and runs without a server backend. Keep drafts, assets and exports out of the public repository. To check the form logic locally run node tests/studio.cjs with Node 20+; rebuild adapters and the embedded brief with python tools/adapters.py.
 
-**Türkçe.** Projeyi kaydet formu VGP-draft.json olarak indirir. Proje aç taslağı geri yükler veya project.json dosyasını Devam modunda açar. Devam ve Düzeltme modlarında yüklediğin plan yönetmen dosyasına dahil olur; yeni filmde dahil olmaz. Medya dosyalarını ayrıca sakla. Python için taslağı değil project.json kullan.
+**Türkçe.** Projeyi kaydet formu AVD-draft.json olarak indirir. Proje aç taslağı geri yükler veya project.json dosyasını Devam modunda açar. Devam ve Düzeltme modlarında yüklediğin plan yönetmen dosyasına dahil olur; yeni filmde dahil olmaz. Medya dosyalarını ayrıca sakla. Python için taslağı değil project.json kullan.
 
 Örnekteki state_out ve state_in alanlarını aynı anahtarlarla doldur. Onaydan sonra yeni project.json içine gerçekten gördüğün durumları actual_state olarak yaz. Yeni değerlendirme eski gözlemleri temizler. production.zip içindeki continuity.md çelişkileri listeler; videoyu kendi başına analiz etmez. Bilinçli kesmelerde transition: cut kullan. GitHub Pages için yalnızca herkese açık dosyaların olduğu depoda Settings → Pages → Deploy from a branch → main → / (root) → Save seç.

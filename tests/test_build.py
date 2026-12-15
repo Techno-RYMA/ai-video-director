@@ -1,6 +1,6 @@
 import unittest, json, tempfile, zipfile
 from pathlib import Path
-from vgp import ROOT, build
+from avd import ROOT, build
 
 class SceneTest(unittest.TestCase):
     def setUp(self):

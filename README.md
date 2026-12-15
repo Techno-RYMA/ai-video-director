@@ -1,4 +1,4 @@
-# Video Generate Pro 🎬
+# AI Video Director — From Your Story to Your Movie 🎬
 
 ### Film direction with ChatGPT & Claude for Seedance 2.5
 
@@ -8,9 +8,9 @@
 >
 > The skill directs the scene. It does not enhance image quality. Planning errors, missing instructions and conflicting references count against the direction score. A model ignoring clear instructions affects the video assessment, not the direction score. [Scoring method](BENCHMARK.md)
 
-[**Download the skill ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Live website](https://techno-ryma.github.io/video-generate-pro/) · [Release](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
+[**Download the skill ZIP**](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip) · [Live website](https://techno-ryma.github.io/ai-video-director/) · [Release](https://github.com/Techno-RYMA/ai-video-director/releases/tag/v1.2.0) · [Türkçe](README.tr.md) · [Quick start](START.md#english) · [Watch the framing guide](docs/demo.mp4)
 
-[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
+[![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/ai-video-director/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/ai-video-director/actions/workflows/test.yml)
 
 1. **Start in ChatGPT or Claude.** Import the ZIP where skill import is available. If your chat can extract files, attach it and try the request below. Text only? Paste the [ChatGPT instructions](adapters/chatgpt.txt) or the [universal brief](adapters/universal.md).
 2. **Tell your story.** Include any cast, location and prop references or your last approved clip. Get a shot plan, timed prompt and reference order. With code execution and media tools, the assistant can also build a framing video and a scene ZIP.
@@ -32,7 +32,7 @@ From a single 12-second insert to a complete feature plan, keep one record of th
 | **Series** | **Continue** | **Repair** |
 | Carry decisions across episodes | Resume from an approved clip | Fix one broken cue at a time |
 
-**Optional browser form:** [Open it online](https://techno-ryma.github.io/video-generate-pro/#studio) or [download the full repository](https://github.com/Techno-RYMA/video-generate-pro/archive/refs/heads/main.zip) → extract → open index.html → Try it. Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
+**Optional browser form:** [Open it online](https://techno-ryma.github.io/ai-video-director/#studio) or [download the full repository](https://github.com/Techno-RYMA/ai-video-director/archive/refs/heads/main.zip) → extract → open index.html → Try it. Write the story in your own language. Download your directing brief and give it to [ChatGPT](adapters/chatgpt.txt), [Claude](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip), [Gemini](adapters/gemini.txt) or [another assistant](adapters/universal.md).
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,7 @@ flowchart TD
 
 > A train should arrive. Instead, someone knocks from inside the locked station.
 
-**Video Generate Pro** is an independent, open-source preproduction toolkit for reference-driven filmmaking with **Seedance 2.5**. Start with a still or a rehearsal clip. Decide when the audience sees the lantern, when they see her face, and what stays off screen. Render that timing into a guide before asking the model to perform the scene.
+**AI Video Director** is an independent, open-source preproduction toolkit for reference-driven filmmaking with **Seedance 2.5**. Start with a still or a rehearsal clip. Decide when the audience sees the lantern, when they see her face, and what stays off screen. Render that timing into a guide before asking the model to perform the scene.
 
 | 01 · FRAME | 02 · DIRECT | 03 · REVIEW |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Install Python 3.10+, [FFmpeg](https://ffmpeg.org/download.html) with libx264 an
 
 ```sh
 python -m pip install -r requirements.txt
-python vgp.py
+python avd.py
 ```
 
 Open **build/take-01/guide.qc.jpg**. Read each row left to right. At 24 fps the cuts occur at frames 96 and 168, with 288 total frames. Review **guide.cuts.json** for exact boundaries. Extract **scene.zip** and attach only the two media files in order.
@@ -100,7 +100,7 @@ Open **build/take-01/guide.qc.jpg**. Read each row left to right. At 24 fps the 
 Copy **demo/** to **private/scene01/**. Replace the image, update the prompt and handoff, and edit [plan.json](demo/plan.json). Use trusted local media with simple filenames in the same directory. Review the contents before sharing. A fresh output folder prevents accidental replacement.
 
 ```sh
-python vgp.py private/scene01/plan.json --out build/scene01
+python avd.py private/scene01/plan.json --out build/scene01
 python -m unittest discover -s tests -v
 ```
 

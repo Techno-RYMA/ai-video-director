@@ -1,4 +1,4 @@
-"""Video Generate Pro 1.2 | Turn a director's scene manifest into a production book."""
+"""AI Video Director 1.2 | Turn a director's scene manifest into a production book."""
 import argparse
 import csv
 import json

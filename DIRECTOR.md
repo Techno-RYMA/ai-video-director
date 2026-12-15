@@ -1,4 +1,4 @@
-# Video Generate Pro · Director’s desk
+# AI Video Director · Director’s desk
 
 Use this brief with a writing assistant, a storyboard artist or your own shot list. Keep one folder per scene. The example is self-contained and does not need a particular AI account.
 

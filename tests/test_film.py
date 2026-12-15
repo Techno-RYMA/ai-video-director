@@ -61,9 +61,9 @@ class FilmTests(unittest.TestCase):
 
     def test_adapters(self):
         p=ROOT/"adapters"
-        with zipfile.ZipFile(p/"video-generate-pro.zip") as z:
-            self.assertEqual(z.read("video-generate-pro/SKILL.md").decode(),(p/"video-generate-pro/SKILL.md").read_text(encoding="utf-8"))
-        for file in ["gemini.txt","chatgpt.txt","video-generate-pro/SKILL.md"]:
+        with zipfile.ZipFile(p/"ai-video-director.zip") as z:
+            self.assertEqual(z.read("ai-video-director/SKILL.md").decode(),(p/"ai-video-director/SKILL.md").read_text(encoding="utf-8"))
+        for file in ["gemini.txt","chatgpt.txt","ai-video-director/SKILL.md"]:
             self.assertIn((p/"universal.md").read_text(encoding="utf-8"),(p/file).read_text(encoding="utf-8"))
 
     def test_batch_media(self):
