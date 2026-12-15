@@ -4,6 +4,10 @@
 
 **Sen sahneyi anlat. Asistan çekimi planlasın. Son videoyu Seedance 2.5’te sen üret.**
 
+> **10’da 8 başarılı yönlendirme** — Ekibimizin 10 video denemesindeki gözlemine göre sahne planı, prompt ve referanslar 8 denemede istenen sonuca ulaşmada etkili oldu. Bu, her 10 videodan 8’inin hazır çıkacağı garantisi değil.
+>
+> Beceri, sahnenin nasıl çekileceğini tarif eder; görüntü kalitesini artırmaz. Planlama hataları, eksik talimatlar ve çelişkili referanslar yönlendirme puanını düşürür. Modelin açık bir talimatı uygulamaması bu puana yansımaz; videoyu ayrıca değerlendiririz. [Değerlendirme yöntemi](BENCHMARK.md)
+
 [**Beceri paketini indir · ZIP**](https://github.com/Techno-RYMA/video-generate-pro/releases/download/v1.2.0/video-generate-pro.zip) · [Web sitesi](https://techno-ryma.github.io/video-generate-pro/) · [Sürüm](https://github.com/Techno-RYMA/video-generate-pro/releases/tag/v1.2.0) · [English](README.md) · [Kullanım rehberi](START.md#türkçe) · [Örnek kadraj videosu](docs/demo.mp4)
 
 [![Version](https://img.shields.io/badge/version-1.2-ff7846)](START.md) [![MIT](https://img.shields.io/badge/license-MIT-098b80)](LICENSE) [![Scene check](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml/badge.svg)](https://github.com/Techno-RYMA/video-generate-pro/actions/workflows/test.yml)
@@ -128,9 +132,9 @@ Evet. Plan dosyasında klibin başlangıç saniyesini ve kaynak süresini yaz. T
 </details>
 
 <details>
-<summary>Hedef gerçekten %90 mı?</summary>
+<summary>8/10, sekiz videonun kullanılabilir olduğu anlamına mı geliyor?</summary>
 
-Evet, bu bir tasarım hedefi. Performans iddiası için önceden seçilmiş sahneler, ilk çıktılar ve bağımsız değerlendirme gerekiyor. Henüz bir model başarı oranı yayımlamadık.
+Hayır. Yolcu arka koltuğa biniyor. Prompt yalnızca “kapıyı kapat” diyorsa hangi kapının kastedildiği belirsizdir. “Ön kapı kapalı kalır. Koruma, yolcunun bindiği arka kapıyı kapatır” yazdığı ve hareket rehberi de bunu gösterdiği hâlde model ön kapıyı kapatırsa, hata videodadır. Prompt doğru olsa da videoyu yeniden üretmek gerekebilir.
 
 </details>
 
