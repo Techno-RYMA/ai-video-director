@@ -6,6 +6,8 @@
 
 Start with [one ZIP](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip) for ChatGPT or Claude. Import it as a skill where available, or ask a file-capable assistant to extract it and follow SKILL.md. Describe the shot and request a Seedance 2.5 package. Keep the returned project.json and the last approved clip for the next session.
 
+**Other video targets:** Seedance 2.5 is the default, not a requirement. Name Google Flow / Veo, HappyWan / Wan, Kling, Sora or your preferred generator in your brief. Ask the assistant to adapt timing, prompt syntax and references to the inputs actually supported by that service. See the compatibility notes in [README.md](README.md).
+
 **Optional form:** Download the full repository, extract it, open **index.html** locally and choose **Try it**. Enter one scene, a whole screenplay or a synopsis. The brief includes your choices and the directing method. Give AVD-Brief.txt to an assistant with “Follow this brief and return project.json.” Attach only files you want that service to process. The form works offline. The assistant writes the story plan. The local exporter works on structured JSON without calling any AI service.
 
 | Assistant | Setup |
@@ -47,6 +49,8 @@ The book is a text delivery. For a guided media ZIP, copy **demo/**, replace the
 ## Türkçe
 
 Önce ChatGPT veya Claude için [tek ZIP’i indir](https://github.com/Techno-RYMA/ai-video-director/raw/refs/heads/main/adapters/ai-video-director.zip). Destekleniyorsa beceri olarak içe aktar. Dosya açabilen bir asistana “Arşivi aç, SKILL.md’yi takip et. Anlatacağım sahneyi Seedance 2.5 için hazırla” diyebilirsin. Betikler, örnek film planı ve örnek medya scripts/ içindedir. ZIP’i eklemek tek başına kod çalıştırma yetkisi vermez.
+
+**Diğer video hedefleri:** Seedance 2.5 varsayılandır, zorunlu değildir. Talebinde Google Flow / Veo, HappyWan / Wan, Kling, Sora veya tercih ettiğin üreticiyi belirt. Asistan promptu, süreyi ve referansları seçilen hizmetin desteklediği girdi türlerine uyarlasın. [Uyumluluk notları](README.tr.md).
 
 **Alternatif form:** Tam kaynak arşivini indir, arşivi çıkar ve **index.html** dosyasını aç. **Hemen dene** bölümünde tek sahneyi, kısa filmi, uzun filmi, diziyi, devamı veya onarımı seç. Öykünü yaz, referans tercihini belirle ve yönetmen dosyasını indir. ChatGPT, Claude veya Gemini'ye dosyayı verip “Bu talimatlara göre filmi planla ve project.json oluştur” yaz. Devam ederken güncel proje dosyanı ve onaylı son klibi de ekle.
 

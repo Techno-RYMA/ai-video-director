@@ -1,8 +1,10 @@
 # AI Video Director — From Your Story to Your Movie 🎬
 
-### Film direction with ChatGPT & Claude for Seedance 2.5
+### AI filmmaking with ChatGPT & Claude — optimized for Seedance 2.5, adaptable to other video models
 
-**Describe the scene. Let your assistant plan the shoot. Render the final take in Seedance 2.5.**
+**Describe the scene. Let your assistant direct the shoot. Render the final take in Seedance 2.5, Google Flow / Veo, HappyWan / Wan, Kling, Sora or your preferred video generator.**
+
+**One directing method, multiple video platforms.** Seedance 2.5 remains our primary reference-driven workflow. The same scene planning, motion rehearsal, timed prompts and continuity method can be adapted to other platforms.
 
 > **8 out of 10 successful scene directions** — In 8 of 10 video trials, our team found that the shot plan, prompt and references worked together to achieve the intended scene. This small sample does not predict how many videos will be usable.
 >
@@ -14,13 +16,24 @@
 
 1. **Start in ChatGPT or Claude.** Import the ZIP where skill import is available. If your chat can extract files, attach it and try the request below. Text only? Paste the [ChatGPT instructions](adapters/chatgpt.txt) or the [universal brief](adapters/universal.md).
 2. **Tell your story.** Include any cast, location and prop references or your last approved clip. Get a shot plan, timed prompt and reference order. With code execution and media tools, the assistant can also build a framing video and a scene ZIP.
-3. **Render in Seedance 2.5.** Extract the returned `scene.zip`, bind the guide and images in order, and paste the prompt. Bring the take back for review, repair or the next scene.
+3. **Render in your chosen video service.** Extract the returned `scene.zip`, attach the guide and images supported by your generation mode, and paste the adapted prompt. Bring the take back for review, repair or the next scene.
 
 > Read SKILL.md in the package. A conductor waits on a rainy platform. Two knocks come from a locked room. Cut before we see who’s inside. Prepare one 12-second Seedance 2.5 scene using the included platform image. If your environment supports it, deliver the scene ZIP and a separate prompt.
 
 **No local installation needed to start.** The ZIP bundles directing instructions, Python scripts, a Blender example and sample assets, not the programs themselves. Text-only assistants can prepare the plan and prompts but cannot render files. [Gemini](adapters/gemini.txt) is an additional text option.
 
 ![The Last Signal — a conductor, a lantern and a light in the rain](demo/platform.jpg)
+
+## Choose your video platform
+
+| Target | How to use AI Video Director | Experience |
+| --- | --- | --- |
+| **Seedance 2.5 / Dreamina** | Timed prompts, ordered image references and motion guides when supported | Primary workflow |
+| **Google Flow / Veo** | Adapt the same plan to the available video and image reference controls | Encouraging manual Flow trials (waiter and car-key handoff); guide appearance leaked into one take |
+| **HappyWan / Wan** | Adapt the prompt and references to the selected generation mode | Promising user-reported compatibility; no controlled benchmark yet |
+| **Kling, Sora and other video generators** | Use the same shot plan, adapting duration, reference syntax and input types | Adaptable targets; not independently validated here |
+
+If a generator only accepts text or a starting image, keep the choreography and timing in the prompt and omit unsupported reference bindings. A guide is a motion/framing aid, not the intended final visual style. Features and clip lengths differ by service and generation mode; there are no direct model API integrations or guaranteed success rates.
 
 ## What are we shooting?
 
@@ -54,11 +67,11 @@ flowchart TD
 
 [Run the three-scene example](START.md) · [See the film manifest](examples/film.json) · [Explore camera blocking](DIRECTOR.md)
 
-**Scope.** Your assistant turns prose into a film plan. The local tools compile the plan and render rehearsal guides. You generate the final shots in your chosen video service and assemble them in an editor. Seedance 2.5 is the primary workflow. Other model choices tailor the brief without connecting to their APIs.
+**Scope.** Your assistant turns prose into a film plan. The local tools compile the plan and render rehearsal guides. You generate the final shots in your chosen video service and assemble them in an editor. Seedance 2.5 is the primary workflow; other video platform choices tailor the same directing brief without connecting to their APIs.
 
 > A train should arrive. Instead, someone knocks from inside the locked station.
 
-**AI Video Director** is an independent, open-source preproduction toolkit for reference-driven filmmaking with **Seedance 2.5**. Start with a still or a rehearsal clip. Decide when the audience sees the lantern, when they see her face, and what stays off screen. Render that timing into a guide before asking the model to perform the scene.
+**AI Video Director** is an independent, open-source preproduction toolkit for reference-driven AI filmmaking, optimized for **Seedance 2.5** and adaptable to other video generators. Start with a still or a rehearsal clip. Decide when the audience sees the lantern, when they see her face, and what stays off screen. Render that timing into a guide before asking the model to perform the scene.
 
 | 01 · FRAME | 02 · DIRECT | 03 · REVIEW |
 | --- | --- | --- |
@@ -135,6 +148,13 @@ A passenger gets into the back seat. “Close the door” leaves the door unspec
 <summary>Does it generate the final film?</summary>
 
 It renders the framing guide, contact sheet and upload ZIP. You start the final generation in the service you choose.
+
+</details>
+
+<details>
+<summary>Can I use Flow, HappyWan, Wan, Kling or another video generator?</summary>
+
+Yes, use the same directing method and adapt the prompt, clip length and reference inputs to your chosen platform. The workflow is not an API integration. Flow has been tried manually; HappyWan / Wan compatibility has been reported, but other targets still need systematic validation.
 
 </details>
 

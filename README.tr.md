@@ -1,8 +1,10 @@
 # AI Video Director — Hikâyenden Filmine 🎬
 
-### ChatGPT ve Claude ile Seedance 2.5 için film yönetmenliği
+### ChatGPT ve Claude ile yapay zekâ film yönetmenliği — Seedance 2.5 odaklı, farklı video modellerine uyarlanabilir
 
-**Sen sahneyi anlat. Asistan çekimi planlasın. Son videoyu Seedance 2.5’te sen üret.**
+**Sen sahneyi anlat. Asistan çekimi yönetsin. Son videoyu Seedance 2.5, Google Flow / Veo, HappyWan / Wan, Kling, Sora veya tercih ettiğin video üretim aracında üret.**
+
+**Tek yönetmenlik yöntemi, birden fazla video platformu.** Seedance 2.5 öncelikli referanslı üretim akışımızdır. Sahne planlama, hareket provası, zamanlı prompt ve devamlılık yöntemi diğer platformlara da uyarlanabilir.
 
 > **10’da 8 başarılı yönlendirme** — Ekibimizin 10 video denemesindeki gözlemine göre sahne planı, prompt ve referanslar 8 denemede istenen sonuca ulaşmada etkili oldu. Bu, her 10 videodan 8’inin hazır çıkacağı garantisi değil.
 >
@@ -14,13 +16,24 @@
 
 1. **ChatGPT veya Claude:** Beceri içe aktarma varsa ZIP’i yükle. Sohbet arşiv açabiliyorsa dosyayı ekleyip aşağıdaki örneği gönder. Yalnızca metin destekleniyorsa [ChatGPT talimatını](adapters/chatgpt.txt) veya [ortak talimatı](adapters/universal.md) kopyala.
 2. **Hikâyeni anlat.** Varsa karakter, mekân, eşya görsellerini ve onaylı son çekimi ekle. Asistan planı, zamanlı promptu ve referans sırasını hazırlar. Kod ve medya araçları uygunsa kadraj videosunu ve sahne ZIP’ini de oluşturur.
-3. **Seedance 2.5’te üret.** Asistanın verdiği `scene.zip` dosyasını aç. Rehber videoyu ve görselleri belirtilen sırada bağla, promptu yapıştır. Sonucu asistana geri ver; onaylı kareden devam et veya hatayı düzelt.
+3. **Seçtiğin video hizmetinde üret.** Asistanın verdiği `scene.zip` dosyasını aç. Üretim modunun desteklediği rehber videoyu ve görselleri bağla, uyarlanmış promptu yapıştır. Sonucu asistana geri ver; onaylı kareden devam et veya hatayı düzelt.
 
 > Paketteki SKILL.md’yi oku. Yağmurlu bir peronda tren bekleyen görevli, kilitli odadan iki vuruş duyuyor. Kim olduğunu göstermeden kes. Seedance 2.5 için 12 saniyelik tek sahne hazırla. Örnek peron görselini kullan. Ortamın uygunsa sahne ZIP’ini ve ayrı promptu teslim et.
 
 **Başlamak için bilgisayarına kurulum gerekmez.** ZIP’te yönetmen talimatları, Python betikleri, Blender örneği ve deneme dosyaları var. Programların kendisi yok. Dosya çalıştıramayan asistan yalnızca metin hazırlayabilir. [Gemini](adapters/gemini.txt) ek bir seçenektir.
 
 ![Son Sinyal — yağmurlu peronda bir görevli ve bir fener](demo/platform.jpg)
+
+## Hangi video platformuyla çalışır?
+
+| Hedef | AI Video Director ile kullanım | Deneyim |
+| --- | --- | --- |
+| **Seedance 2.5 / Dreamina** | Zamanlı prompt, sıralı görsel referanslar ve desteklendiğinde hareket rehberi | Öncelikli iş akışı |
+| **Google Flow / Veo** | Aynı planı mevcut video ve görsel referans seçeneklerine uyarla | Garson ve araç anahtarı sahnelerinde olumlu manuel denemeler; bir çekime prova çizimi yansıdı |
+| **HappyWan / Wan** | Promptu ve referansları seçilen üretim moduna uyarla | Olumlu kullanıcı deneyimi bildirildi; kontrollü ölçüm henüz yok |
+| **Kling, Sora ve diğer video üreticileri** | Aynı çekim planını süre, referans sözdizimi ve girdi türüne göre uyarla | Uyarlanabilir hedefler; burada bağımsız olarak doğrulanmadı |
+
+Bir model yalnızca metin veya başlangıç görseli kabul ediyorsa koreografiyi ve zamanlamayı promptta koru, desteklenmeyen referansları çıkar. Prova, hareket ve kadraj rehberidir; nihai görsel stil değildir. Süre ve referans seçenekleri modele ve moda göre değişir. Doğrudan API bağlantısı veya başarı garantisi yoktur.
 
 ## Bugün ne çekiyoruz?
 
@@ -36,13 +49,13 @@
 2. **Hybrid** ile filmi baştan sona planla, gerçek çıktıyı kontrol ederek ilerle.
 3. **Step** ile tek sahneye odaklan, onayladığında devam et.
 
-Asistan hikâyeni yapılandırır. Yerel araçlar zaman çizelgesini, çekim notlarını, promptları ve kadraj rehberini hazırlar. Son videoları seçtiğin hizmette üretip kurguda birleştirirsin. Seedance 2.5 önceliklidir. Diğer model seçimleri asistanı yönlendirir, doğrudan servise bağlanmaz.
+Asistan hikâyeni yapılandırır. Yerel araçlar zaman çizelgesini, çekim notlarını, promptları ve kadraj rehberini hazırlar. Son videoları seçtiğin hizmette üretip kurguda birleştirirsin. Seedance 2.5 önceliklidir. Diğer video platformları için de aynı yönetmenlik talimatları uyarlanır; doğrudan servise bağlanmaz.
 
 [Üç sahneli örnek ve kullanım](START.md#türkçe) · [Örnek film planı](examples/film.json) · [Çekim yöntemi](DIRECTOR.md)
 
 > Tren gelmeliydi. Oysa iki tıkırtı kilitli istasyonun içinden geldi.
 
-Seedance 2.5 için sahne hazırlarken yönetmenin üç kararını görünür kıl. Seyirci nereye bakacak? Hangi anda kesilecek? Sonraki planda hangi ayrıntı korunacak?
+AI video için sahne hazırlarken yönetmenin üç kararını görünür kıl. Seyirci nereye bakacak? Hangi anda kesilecek? Sonraki planda hangi ayrıntı korunacak?
 
 AI Video Director bu kararları sessiz bir kadraj videosuna, kontrol görseline ve yükleme paketine dönüştürür. Python araçları yerelde çalışır. Son üretimi Dreamina gibi bir hizmette başlatırsın.
 
@@ -100,6 +113,13 @@ python -m unittest discover -s tests -v
 <summary>AI Video Director filmi kendisi mi üretiyor?</summary>
 
 Kadraj rehberini, kontrol görselini ve yükleme ZIP’ini üretir. Nihai videoyu seçtiğin üretim hizmetinde sen başlatırsın.
+
+</details>
+
+<details>
+<summary>Flow, HappyWan, Wan, Kling veya başka bir video üreticiyle kullanabilir miyim?</summary>
+
+Evet, aynı yönetmenlik yöntemini seçtiğin platformun prompt, süre ve referans seçeneklerine uyarla. Flow manuel olarak denendi; HappyWan / Wan için olumlu deneyim bildirildi. Diğer hedefler henüz sistematik olarak ölçülmedi.
 
 </details>
 

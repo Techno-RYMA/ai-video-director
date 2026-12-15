@@ -17,7 +17,10 @@ const ctx=vm.createContext({document:doc,confirm:()=>true,Blob,setTimeout:()=>{}
 vm.runInContext(html.split('<script>')[1].split('</script>')[0],ctx);
 const open=text=>nodes['#file'].onchange({target:{files:[{text:async()=>text}]}});
 (async()=>{
+  for(const target of ['Seedance 2.5','Google Flow','Veo','HappyWan','Wan','Kling','Sora','Other']) assert.ok(nodes['#model'].options.some(o=>o.value===target));
   nodes['#example'].onclick();
+  for(const target of ['Google Flow','HappyWan']){nodes['#model'].value=target;assert.ok(ctx.brief().includes('Model: '+target));}
+  nodes['#model'].value='Seedance 2.5';
   const story=nodes['#story'].value;
   assert.match(story,/tren/);
   nodes['#save'].onclick();
